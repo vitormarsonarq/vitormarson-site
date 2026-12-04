@@ -135,16 +135,19 @@ function home(l) {
     ${T.about.map((p) => `<p class="tx">${esc(p)}</p>`).join('\n    ')}
     <p class="label sub">${esc(T.skillsLabel)}</p>
     <div class="tags">${T.skills.map((s) => `<span class="tag">${esc(s)}</span>`).join('')}</div>
-    <p class="label sub">${esc(T.toolsLabel)}</p>
-    <div class="toolset">
-      ${[...T.tools, [T.langsLabel, T.langs]].map(([k, v]) => `<div class="toolgrp"><p class="tl">${esc(k)}</p><ul class="chips">${v.split(' · ').map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('\n      ')}
-    </div>
   </div>
   <div>
     <p class="label sub">${esc(T.pathLabel)}</p>
     <ul class="idx">${career.map((c) => `<li><b>${c.years}</b><span>${esc(c[l][0])}<small>${esc(c[l][1])}</small></span><i>${esc(c[l][2])}</i></li>`).join('')}</ul>
     <p class="label sub">${esc(T.eduLabel)}</p>
     <ul class="idx">${education.map((c) => `<li><b>${c.years}</b><span>${esc(c[l][0])}<small>${esc(c[l][1])}</small></span><i></i></li>`).join('')}</ul>
+  </div>
+  <div class="toolbox">
+    <p class="label sub">${esc(T.toolsLabel)}</p>
+    <div class="toolset">
+      ${T.tools.map(([k, v]) => `<div class="toolgrp"><p class="tl">${esc(k)}</p><div class="tags">${v.split(' · ').map((x) => `<span class="tag tool">${esc(x)}</span>`).join('')}</div></div>`).join('\n      ')}
+      <div class="toolgrp"><p class="tl">${esc(T.langsLabel)}</p><div class="tags">${T.langs.split(' · ').map((x) => `<span class="tag lang">${esc(x)}</span>`).join('')}</div></div>
+    </div>
   </div>
 </section>
 

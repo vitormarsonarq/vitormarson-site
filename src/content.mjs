@@ -429,7 +429,7 @@ export const projects = [
       { type: 'pair', items: [
         { src: 'img/drawing-A11.jpg', contain: true, alt: t('Technical sheet: elevations and tables', 'Prancha técnica: fachadas e quadros') },
         { src: 'img/drawing-A9.jpg', contain: true, alt: t('Technical sheet: plans and tables', 'Prancha técnica: plantas e quadros') } ] },
-      { type: 'step', key: 'result', title: t('One building, every area compliant.', 'Um edifício, todas as áreas adequadas.'), body: t(['The EIV and the adapted drawings covered administration, operation and staff areas, so the plant could meet the health-surveillance requirements on its existing site.'], ['O EIV e o projeto adaptado cobriram administração, operação e áreas dos funcionários, para que a fábrica pudesse atender às exigências da vigilância sanitária no próprio local.']) },
+      { type: 'step', key: 'result', title: t('One building, every area compliant.', 'Um edifício, todas as áreas adequadas.'), body: t(['The impact study and the adapted drawings covered administration, operation and staff areas, so the plant could meet the health-surveillance requirements on its existing site.'], ['O EIV e o projeto adaptado cobriram administração, operação e áreas dos funcionários, para que a fábrica pudesse atender às exigências da vigilância sanitária no próprio local.']) },
     ],
   },
   {

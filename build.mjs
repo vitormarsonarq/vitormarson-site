@@ -14,10 +14,10 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 // URL (sem barra inicial) de cada página, por idioma
 const homeUrl = (l) => (l === 'en' ? '' : 'pt/');
 const projUrl = (p, l) => `${homeUrl(l)}${ui[l].workPath}/${p.slug[l]}/`;
-const pfUrl = (l) => `${homeUrl(l)}portfolio/`;
+const CAT_PATH = { en: { arch: 'architecture', brand: 'design-branding' }, pt: { arch: 'arquitetura', brand: 'design-branding' } };
+const catUrl = (cat, l) => `${homeUrl(l)}${CAT_PATH[l][cat]}/`;
 const inCat = (cat) => projects.filter((p) => p.cat === cat);
 const numOf = (p) => String(inCat(p.cat).indexOf(p) + 1).padStart(2, '0');
-const HOME_PICKS = ['horiba', 'baronesa', 'cplus', 'vm', 'kolsch'];
 
 const art = `<svg class="art" viewBox="0 0 480 288" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect fill="var(--mint)" width="480" height="288"/><polygon fill="var(--logo-green)" points="32,72 192,72 112,240"/><rect fill="var(--logo-slate)" x="208" y="96" width="48" height="144"/><polygon fill="var(--logo-ochre)" points="272,96 368,96 320,192"/><rect fill="var(--logo-slate)" x="384" y="16" width="48" height="224"/><rect fill="var(--ink)" x="16" y="245" width="448" height="3"/></svg>`;
 
@@ -53,7 +53,8 @@ ${image ? `<meta property="og:image" content="${abs(image)}">` : ''}
 <header class="top"><div class="wrap">
   <a class="brand" href="${r}${homeUrl(l)}"><img src="${r}logo/horizontal.svg" alt="Vitor Marson — ${esc(T.footer)}" width="218" height="64"></a>
   <nav aria-label="${l === 'en' ? 'Main' : 'Principal'}">
-    <a href="${r}${pfUrl(l)}">${T.nav.work}</a>
+    <a href="${r}${catUrl('arch', l)}">${T.nav.arch}</a>
+    <a href="${r}${catUrl('brand', l)}">${T.nav.brand}</a>
     <a href="${r}${homeUrl(l)}#about">${T.nav.about}</a>
     <a href="${r}${homeUrl(l)}#contact">${T.nav.contact}</a>
     <a class="lang" href="${r}${altUrl}" hreflang="${ui[o].lang}" lang="${ui[o].lang}" title="${T.otherName}">${T.otherLabel}</a>
@@ -72,37 +73,30 @@ ${body(r)}
 }
 
 function card(p, l, r, feature = false) {
-  const tag = p.cat === 'brand' ? (l === 'en' ? 'Graphic design & branding' : 'Design gráfico & branding') : (l === 'en' ? 'Architecture' : 'Arquitetura');
+  const tag = p.cat === 'brand' ? 'Design & branding' : (l === 'en' ? 'Architecture' : 'Arquitetura');
   return `<a class="card${feature ? ' feature' : ''}" href="${r}${projUrl(p, l)}">
-      <div class="thumb${p.coverContain ? ' contain' : ''}${p.coverDark ? ' dark' : ''}">${img(r, p.cover, p.coverAlt[l])}<span class="cat cat-${p.cat}">${tag}</span></div>
+      <div class="thumb${p.coverContain ? ' contain' : ''}${p.coverDark ? ' dark' : ''}"${p.coverBg ? ` style="background:${p.coverBg}"` : ''}>${img(r, p.cover, p.coverAlt[l])}<span class="cat cat-${p.cat}">${tag}</span></div>
       <div class="card-text"><span class="num">${numOf(p)}</span><div>
         <h3>${esc(p.title[l])}</h3><p class="kind">${esc(p.kind[l])}</p><p class="sum">${esc(p.summary[l])}</p></div></div>
     </a>`;
 }
 
-function portfolio(l) {
-  const T = ui[l], P = T.pf;
-  const sec = (S, cat, extra = '') => `
-<section id="${S.id}" class="wrap block pf-sec pf-${cat}">
-  <div class="pf-head"><p class="label">${esc(S.label)}</p><h2 class="h2">${esc(S.title)}</h2><p class="tx">${esc(S.text)}</p></div>
-  <div class="grid">
-    ${inCat(cat).map((p) => card(p, l, r0)).join('\n    ')}
-  </div>${extra}
-</section>`;
-  let r0;
-  const body = (r) => { r0 = r; return `
-<section class="wrap pf-hero">
-  <p class="label">${esc(P.label)}</p>
-  <h1 class="display">${esc(P.h1)}</h1>
-  <p class="lede">${esc(P.lede)}</p>
-  <div class="switch">
-    <a href="#${P.arch.id}" class="sw sw-arch"><span class="label">A</span><b>${esc(P.arch.title)}</b><small>${inCat('arch').length} ${l === 'en' ? 'projects' : 'projetos'}</small></a>
-    <a href="#${P.brand.id}" class="sw sw-brand"><span class="label">B</span><b>${esc(P.brand.title)}</b><small>${inCat('brand').length} ${l === 'en' ? 'projects' : 'projetos'}</small></a>
-  </div>
+function catPage(cat, l) {
+  const T = ui[l], P = T.pf, S = cat === 'arch' ? P.arch : P.brand;
+  const other = cat === 'arch' ? 'brand' : 'arch', O = cat === 'arch' ? P.brand : P.arch;
+  const body = (r) => `
+<section class="wrap pf-hero pf-${cat}">
+  <p class="label">${esc(S.label)}</p>
+  <h1 class="display">${esc(S.title)}</h1>
+  <p class="lede">${esc(S.text)}</p>
 </section>
-${sec(P.arch, 'arch')}
-${sec(P.brand, 'brand', `\n  <div class="note pf-note"><p class="label">${esc(P.eduki[0])}</p><p class="tx">${esc(P.eduki[1])}</p></div>`)}`; };
-  return layout({ l, url: pfUrl(l), altUrl: pfUrl(T.other), title: P.title, desc: P.desc, body, image: 'img/horiba/horiba01-5prop.jpg' });
+<section class="wrap block pf-sec">
+  <div class="grid">
+    ${inCat(cat).map((p) => card(p, l, r)).join('\n    ')}
+  </div>${cat === 'brand' ? `\n  <div class="note pf-note"><p class="label">${esc(P.eduki[0])}</p><p class="tx">${esc(P.eduki[1])}</p></div>` : ''}
+</section>
+<a class="next wrap" href="${r}${catUrl(other, l)}"><span class="label">${esc(P.otherLabel)}</span><span class="h3">${esc(O.title)} →</span></a>`;
+  return layout({ l, url: catUrl(cat, l), altUrl: catUrl(cat, T.other), title: `${S.title} — Vitor Marson Silva`, desc: S.text, body, image: inCat(cat)[0].cover });
 }
 
 const img = (r, src, alt, cls = '') => `<img class="${cls}" src="${r}${src}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
@@ -115,7 +109,7 @@ function home(l) {
     <p class="label">${esc(T.hero.label)}</p>
     <h1 class="display">${esc(T.hero.title)}</h1>
     <p class="lede">${esc(T.hero.lede)}</p>
-    <p class="ctas"><a class="btn" href="#work">${esc(T.hero.ctaWork)}</a> <a class="btn ghost" href="#contact">${esc(T.hero.ctaContact)}</a></p>
+    <p class="ctas"><a class="btn" href="${r}${catUrl('arch', l)}">${esc(T.pf.arch.title)} →</a> <a class="btn" href="${r}${catUrl('brand', l)}">${esc(T.pf.brand.title)} →</a></p>
   </div>
   <div class="hero-art">${art}</div>
 </section>
@@ -127,10 +121,9 @@ function home(l) {
 <section id="work" class="wrap block">
   <p class="label">${esc(T.workLabel)}</p>
   <h2 class="h2">${esc(T.workTitle)}</h2>
-  <div class="grid">
-    ${HOME_PICKS.map((id, i) => card(projects.find((p) => p.id === id), l, r, i === 0)).join('\n    ')}
+  <div class="switch doors">
+    ${['arch', 'brand'].map((c, k) => { const S = c === 'arch' ? T.pf.arch : T.pf.brand; return `<a href="${r}${catUrl(c, l)}" class="sw sw-${c}"><span class="label">${k ? 'B' : 'A'}</span><b>${esc(S.title)} →</b><small>${esc(S.text)}</small><small class="count">${inCat(c).length} ${l === 'en' ? 'projects' : 'projetos'}</small></a>`; }).join('\n    ')}
   </div>
-  <p class="ctas"><a class="btn" href="${r}${pfUrl(l)}">${esc(T.seeAll)} →</a></p>
 </section>
 
 <section id="about" class="wrap block about">
@@ -184,12 +177,11 @@ function projectPage(p, i, l) {
   const T = ui[l];
   const list = inCat(p.cat);
   const next = list[(list.indexOf(p) + 1) % list.length];
-  const anchor = p.cat === 'brand' ? T.pf.brand.id : T.pf.arch.id;
   const body = (r) => `
 <article>
   <section class="popen wrap">
     <div class="pcard">
-      <a class="back" href="${r}${pfUrl(l)}#${anchor}">${esc(T.backToWork)}</a>
+      <a class="back" href="${r}${catUrl(p.cat, l)}">← ${esc(p.cat === 'arch' ? T.pf.arch.title : T.pf.brand.title)}</a>
       <span class="num">${numOf(p)}</span>
       <p class="label">${esc(p.kind[l])}</p>
       <h1 class="display">${esc(p.title[l])}</h1>
@@ -197,7 +189,7 @@ function projectPage(p, i, l) {
       ${p.intro[l].map((x) => `<p class="tx">${esc(x)}</p>`).join('\n      ')}
       <div class="tags">${p.tags[l].map((s) => `<span class="tag">${esc(s)}</span>`).join('')}</div>
     </div>
-    <div class="pimg${p.coverContain ? ' contain' : ''}${p.coverDark ? ' dark' : ''}"><img src="${r}${p.cover}" alt="${esc(p.coverAlt[l])}"><div class="diag"></div></div>
+    <div class="pimg${p.coverContain ? ' contain' : ''}${p.coverDark ? ' dark' : ''}"${p.coverBg ? ` style="background:${p.coverBg}"` : ''}><img src="${r}${p.cover}" alt="${esc(p.coverAlt[l])}"><div class="diag"></div></div>
   </section>
   <div class="pbody wrap">
     ${p.blocks.map((b) => block(b, l, r)).join('\n    ')}
@@ -225,11 +217,11 @@ const write = (url, html) => {
 let n = 0;
 for (const l of ['en', 'pt']) {
   write(homeUrl(l), home(l)); n++;
-  write(pfUrl(l), portfolio(l)); n++;
+  for (const c of ['arch', 'brand']) { write(catUrl(c, l), catPage(c, l)); n++; }
   projects.forEach((p, i) => { write(projUrl(p, l), projectPage(p, i, l)); n++; });
 }
 write('404.html', notFound());
-const urls = ['en', 'pt'].flatMap((l) => [homeUrl(l), pfUrl(l), ...projects.map((p) => projUrl(p, l))]);
+const urls = ['en', 'pt'].flatMap((l) => [homeUrl(l), catUrl('arch', l), catUrl('brand', l), ...projects.map((p) => projUrl(p, l))]);
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${site.domain}/${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${site.domain}/sitemap.xml\n`);
 console.log(`ok: ${n} páginas em ${OUT}/`);

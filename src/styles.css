@@ -179,3 +179,14 @@ dl.meta.wide{margin-top:28px}
 .pf-note{margin-top:clamp(24px,3vw,40px)}
 @media (max-width:640px){.switch,.pf-head{grid-template-columns:1fr}}
 .pair.tall .frame{aspect-ratio:3/4}
+/* home: doors to the two areas */
+.doors{margin-top:8px}
+.doors .sw{padding:clamp(28px,4vw,44px);row-gap:10px;grid-template-rows:auto auto 1fr}
+.doors .sw .label{grid-row:1/4;font-size:64px}
+.doors .sw b{font-size:clamp(28px,3vw,36px)}
+.doors .sw small{font-size:16px;color:var(--ink);line-height:1.5;max-width:44ch}
+.doors .sw small.count{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted);align-self:end;padding-top:12px}
+.pf-hero::before{content:"";display:block;height:4px;margin-bottom:clamp(28px,4vw,48px);background:var(--logo-green)}
+.pf-hero.pf-brand::before{background:var(--logo-ochre)}
+.pf-sec .cat{display:none}
+.pf-sec{padding-top:clamp(32px,5vw,56px)}

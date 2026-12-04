@@ -30,7 +30,7 @@ a:hover{color:var(--logo-green)}
 .logo{mix-blend-mode:multiply}
 
 /* header */
-.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:10;background:#FAF8F3;background:rgba(250,248,243,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px}
 .brand img{height:50px;width:auto;margin-left:-14px}
 nav{display:flex;gap:clamp(14px,2.5vw,32px);align-items:center;font-size:15px}
@@ -213,7 +213,7 @@ dl.meta.wide{margin-top:28px}
 .toolbox{grid-column:1/-1;border-top:1px solid var(--line);padding-top:4px}
 .toolset{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px clamp(16px,2.5vw,32px)}
 .toolgrp .tl{margin:0 0 8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:var(--ink-muted)}
-.tag.tool{background:color-mix(in srgb,var(--ochre) 32%,var(--paper))}
-.tag.lang{background:color-mix(in srgb,var(--slate) 28%,var(--paper))}
+.tag.tool{background:#F5E5C5}
+.tag.lang{background:#D9E0DB}
 @media (max-width:900px){.toolset{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbox{border-top:0;padding-top:0}}
 @media (max-width:420px){.toolset{gap:16px 14px}}

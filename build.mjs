@@ -111,7 +111,7 @@ function home(l) {
     <p class="lede">${esc(T.hero.lede)}</p>
     <p class="ctas"><a class="btn" href="${r}${catUrl('arch', l)}">${esc(T.pf.arch.title)} →</a> <a class="btn" href="${r}${catUrl('brand', l)}">${esc(T.pf.brand.title)} →</a></p>
   </div>
-  <div class="hero-art">${art}</div>
+  <figure class="hero-photo"><div class="hero-art"><img src="${r}img/community-presentation.jpg" alt="${esc(T.hero.photoAlt)}" width="1494" height="960"><div class="diag"></div></div><figcaption class="cap">${esc(T.hero.photoCap)}</figcaption></figure>
 </section>
 
 <section class="wrap figs" aria-label="${l === 'en' ? 'In numbers' : 'Em números'}">
@@ -161,6 +161,10 @@ function home(l) {
   return layout({ l, url: homeUrl(l), altUrl: homeUrl(T.other), title: T.metaTitle, desc: T.metaDesc, body, image: 'img/horiba/horiba01-5prop.jpg' });
 }
 
+const FACTS = { client: ['Client', 'Cliente'], location: ['Location', 'Local'], year: ['Year', 'Ano'], area: ['Area', 'Área'], type: ['Type', 'Tipo'], role: ['My role', 'Meu papel'], status: ['Status', 'Situação'] };
+const STEPS = { brief: ['Brief', 'Briefing'], concept: ['Concept', 'Conceito'], project: ['Project', 'Projeto'], result: ['Result', 'Resultado'] };
+const li = (l) => (l === 'en' ? 0 : 1);
+
 function block(b, l, r) {
   const fig = (it, cls = '') => `<figure class="${cls}"><div class="frame${it.contain ? ' contain' : ''}"${it.bg ? ` style="background:${it.bg};border-color:${it.bg}"` : ''}>${img(r, it.src, it.alt[l])}</div>${it.cap ? `<figcaption class="cap">${esc(it.cap[l])}</figcaption>` : ''}</figure>`;
   switch (b.type) {
@@ -168,6 +172,7 @@ function block(b, l, r) {
     case 'img': return fig(b, 'pblock');
     case 'pair': return `<div class="pblock pair${b.dark ? ' dark' : ''}${b.tall ? ' tall' : ''}">${b.items.map((it) => fig(it)).join('')}</div>`;
     case 'quote': return `<blockquote class="pblock quote"><b>${esc(b.who[l])}</b>“${esc(b.text[l])}”</blockquote>`;
+    case 'step': return `<section class="pblock step"><div class="step-head"><span class="num">${String(b.n).padStart(2, '0')}</span><p class="label">${STEPS[b.key][li(l)]}</p></div><div class="step-body"><h2 class="h3">${esc(b.title[l])}</h2>${b.body[l].map((x) => `<p class="tx">${esc(x)}</p>`).join('')}</div></section>`;
     case 'note': return `<div class="pblock note"><p class="label">${esc(b.label[l])}</p><p class="tx">${esc(b.text[l])}</p></div>`;
   }
   throw new Error(`bloco desconhecido: ${b.type}`);
@@ -185,14 +190,15 @@ function projectPage(p, i, l) {
       <span class="num">${numOf(p)}</span>
       <p class="label">${esc(p.kind[l])}</p>
       <h1 class="display">${esc(p.title[l])}</h1>
-      <dl class="meta">${p.meta.map(([k, v]) => `<dt>${esc(k[l])}</dt><dd>${esc(v[l])}</dd>`).join('')}</dl>
-      ${p.intro[l].map((x) => `<p class="tx">${esc(x)}</p>`).join('\n      ')}
+      ${p.facts ? `<p class="label sub">${l === 'en' ? 'Fact sheet' : 'Ficha técnica'}</p><dl class="meta facts">${Object.keys(FACTS).filter((k) => p.facts[k]).map((k) => `<dt>${FACTS[k][li(l)]}</dt><dd>${esc(p.facts[k][l])}</dd>`).join('')}</dl>
+      <p class="tx lede-s">${esc(p.summary[l])}</p>` : `<dl class="meta">${p.meta.map(([k, v]) => `<dt>${esc(k[l])}</dt><dd>${esc(v[l])}</dd>`).join('')}</dl>
+      ${p.intro[l].map((x) => `<p class="tx">${esc(x)}</p>`).join('\n      ')}`}
       <div class="tags">${p.tags[l].map((s) => `<span class="tag">${esc(s)}</span>`).join('')}</div>
     </div>
     <div class="pimg${p.coverContain ? ' contain' : ''}${p.coverDark ? ' dark' : ''}"${p.coverBg ? ` style="background:${p.coverBg}"` : ''}><img src="${r}${p.cover}" alt="${esc(p.coverAlt[l])}"><div class="diag"></div></div>
   </section>
   <div class="pbody wrap">
-    ${p.blocks.map((b) => block(b, l, r)).join('\n    ')}
+    ${(() => { let n = 0; return p.blocks.map((b) => block(b.type === 'step' ? { ...b, n: ++n } : b, l, r)).join('\n    '); })()}
   </div>
   <a class="next wrap" href="${r}${projUrl(next, l)}"><span class="label">${esc(T.next)}</span><span class="h3">${esc(next.title[l])} →</span></a>
 </article>`;

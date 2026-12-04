@@ -190,3 +190,16 @@ dl.meta.wide{margin-top:28px}
 .pf-hero.pf-brand::before{background:var(--logo-ochre)}
 .pf-sec .cat{display:none}
 .pf-sec{padding-top:clamp(32px,5vw,56px)}
+/* architecture standard: fact sheet + numbered steps */
+.meta.facts{border-top:1px solid var(--line);padding-top:12px}
+.lede-s{font-size:19px;line-height:1.5}
+.pblock.step{display:grid;grid-template-columns:minmax(160px,1fr) 3fr;gap:clamp(16px,3vw,48px);border-top:2px solid var(--logo-green);padding-top:clamp(20px,3vw,32px);margin-top:clamp(24px,4vw,56px)}
+.step-head .num{font-family:Jost,sans-serif;font-weight:300;font-size:clamp(40px,5vw,64px);line-height:1;color:var(--logo-green);display:block;margin-bottom:8px}
+.step-body .h3{margin-top:0}
+.step-body .tx{max-width:62ch}
+@media (max-width:720px){.pblock.step{grid-template-columns:1fr}}
+.pblock.step + .pblock.step{margin-top:clamp(8px,1.5vw,16px)}
+.hero-photo{margin:0}
+.hero-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+.hero-art .diag{position:absolute;left:0;bottom:0;width:14%;aspect-ratio:1;background:var(--logo-ochre);clip-path:polygon(0 0,0 100%,100% 100%)}
+.hero-photo .cap{margin-top:10px}

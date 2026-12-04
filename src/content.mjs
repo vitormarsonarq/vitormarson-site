@@ -3,7 +3,7 @@
 
 export const site = {
   name: 'Vitor Marson Silva',
-  email: 'vitormarson.arq@gmail.com',
+  email: 'info@vitormarson.com',
   linkedin: 'https://www.linkedin.com/in/vitor-marson',
   domain: 'https://vitormarson.com',
 };

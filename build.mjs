@@ -72,7 +72,7 @@ ${body(r)}
 }
 
 function card(p, l, r, feature = false) {
-  const tag = p.cat === 'brand' ? (l === 'en' ? 'Branding' : 'Branding') : (l === 'en' ? 'Architecture' : 'Arquitetura');
+  const tag = p.cat === 'brand' ? (l === 'en' ? 'Graphic design & branding' : 'Design gráfico & branding') : (l === 'en' ? 'Architecture' : 'Arquitetura');
   return `<a class="card${feature ? ' feature' : ''}" href="${r}${projUrl(p, l)}">
       <div class="thumb${p.coverContain ? ' contain' : ''}${p.coverDark ? ' dark' : ''}">${img(r, p.cover, p.coverAlt[l])}<span class="cat cat-${p.cat}">${tag}</span></div>
       <div class="card-text"><span class="num">${numOf(p)}</span><div>
@@ -173,7 +173,7 @@ function block(b, l, r) {
   switch (b.type) {
     case 'text': return `<div class="pblock text"><p class="label">${esc(b.label[l])}</p><h2 class="h3">${esc(b.title[l])}</h2>${b.body[l].map((p) => `<p class="tx">${esc(p)}</p>`).join('')}</div>`;
     case 'img': return fig(b, 'pblock');
-    case 'pair': return `<div class="pblock pair${b.dark ? ' dark' : ''}">${b.items.map((it) => fig(it)).join('')}</div>`;
+    case 'pair': return `<div class="pblock pair${b.dark ? ' dark' : ''}${b.tall ? ' tall' : ''}">${b.items.map((it) => fig(it)).join('')}</div>`;
     case 'quote': return `<blockquote class="pblock quote"><b>${esc(b.who[l])}</b>“${esc(b.text[l])}”</blockquote>`;
     case 'note': return `<div class="pblock note"><p class="label">${esc(b.label[l])}</p><p class="tx">${esc(b.text[l])}</p></div>`;
   }

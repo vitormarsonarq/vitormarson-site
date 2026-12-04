@@ -210,3 +210,4 @@ dl.meta.wide{margin-top:28px}
 .legal-page .small{font-size:14px}
 .foot .legal a{white-space:nowrap}
 @media (max-width:720px){.legal-cols{grid-template-columns:1fr}.legal-cols [lang=en]{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:16px}}
+.meta.tools{margin-bottom:12px}.meta.tools dt{min-width:9.5em}

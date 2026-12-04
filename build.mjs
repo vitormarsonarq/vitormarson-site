@@ -133,8 +133,11 @@ function home(l) {
     ${T.about.map((p) => `<p class="tx">${esc(p)}</p>`).join('\n    ')}
     <p class="label sub">${esc(T.skillsLabel)}</p>
     <div class="tags">${T.skills.map((s) => `<span class="tag">${esc(s)}</span>`).join('')}</div>
+    <p class="label sub">${esc(T.toolsLabel)}</p>
+    <dl class="meta wide tools">
+      ${T.tools.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}
+    </dl>
     <dl class="meta wide">
-      <dt>${esc(T.toolsLabel)}</dt><dd>${esc(T.tools)}</dd>
       <dt>${esc(T.langsLabel)}</dt><dd>${esc(T.langs)}</dd>
     </dl>
   </div>

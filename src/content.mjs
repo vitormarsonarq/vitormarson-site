@@ -417,6 +417,7 @@ export const projects = [
       type: t('Industrial · regularisation of an existing plant', 'Industrial · regularização de fábrica existente'),
       role: t('Neighbourhood Impact Study (EIV, Estudo de Impacto de Vizinhança); design and adaptation of every area to the health-surveillance rules', 'Estudo de Impacto de Vizinhança (EIV); desenho e adaptação de todos os ambientes às regras da vigilância sanitária'),
       team: t('With architect Claudia Bruni', 'Com a arquiteta Claudia Bruni'),
+      status: t('Approved and built', 'Aprovado e executado'),
     },
     intro: t(
       ['An electronic components plant whose layout and structure no longer met legal, sanitary and accessibility standards. The project reorganised administration, production flow, the restaurant and parking around the company’s real operation.',
@@ -433,7 +434,7 @@ export const projects = [
       { type: 'pair', items: [
         { src: 'img/drawing-A11.jpg', contain: true, alt: t('Technical sheet: elevations and tables', 'Prancha técnica: fachadas e quadros') },
         { src: 'img/drawing-A9.jpg', contain: true, alt: t('Technical sheet: plans and tables', 'Prancha técnica: plantas e quadros') } ] },
-      { type: 'step', key: 'result', title: t('One building, every area compliant.', 'Um edifício, todas as áreas adequadas.'), body: t(['The impact study and the adapted drawings covered administration, operation and staff areas, so the plant could meet the health-surveillance requirements on its existing site.'], ['O EIV e o projeto adaptado cobriram administração, operação e áreas dos funcionários, para que a fábrica pudesse atender às exigências da vigilância sanitária no próprio local.']) },
+      { type: 'step', key: 'result', title: t('Approved and built.', 'Aprovado e executado.'), body: t(['The impact study and the adapted drawings covered administration, operation and staff areas. The project was approved and carried out, so the company could keep operating on its existing site within the health-surveillance requirements.'], ['O EIV e o projeto adaptado cobriram administração, operação e áreas dos funcionários. O projeto foi aprovado e executado, e a empresa pôde continuar funcionando no próprio local, dentro das exigências da vigilância sanitária.']) },
     ],
   },
   {

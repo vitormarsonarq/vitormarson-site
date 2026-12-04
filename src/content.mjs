@@ -414,6 +414,7 @@ export const projects = [
     facts: {
       client: t('Capua, electronic components', 'Capua, componentes eletrônicos'),
       location: t('Jacareí, São Paulo, Brazil', 'Jacareí, SP'),
+      year: t('2017–2026 (on hold for more than six years)', '2017–2026 (congelado por mais de seis anos)'),
       area: t('4,000 m²', '4.000 m²'),
       type: t('Industrial · regularisation of an existing plant', 'Industrial · regularização de fábrica existente'),
       role: t('Neighbourhood Impact Study (EIV, Estudo de Impacto de Vizinhança); design and adaptation of every area to the health-surveillance rules', 'Estudo de Impacto de Vizinhança (EIV); desenho e adaptação de todos os ambientes às regras da vigilância sanitária'),
@@ -435,7 +436,7 @@ export const projects = [
       { type: 'pair', items: [
         { src: 'img/drawing-A11.jpg', contain: true, alt: t('Technical sheet: elevations and tables', 'Prancha técnica: fachadas e quadros') },
         { src: 'img/drawing-A9.jpg', contain: true, alt: t('Technical sheet: plans and tables', 'Prancha técnica: plantas e quadros') } ] },
-      { type: 'step', key: 'result', title: t('Approved and built.', 'Aprovado e executado.'), body: t(['The impact study and the adapted drawings covered administration, operation and staff areas. The project was approved and carried out, so the company could keep operating on its existing site within the health-surveillance requirements.'], ['O EIV e o projeto adaptado cobriram administração, operação e áreas dos funcionários. O projeto foi aprovado e executado, e a empresa pôde continuar funcionando no próprio local, dentro das exigências da vigilância sanitária.']) },
+      { type: 'step', key: 'result', title: t('Approved and built.', 'Aprovado e executado.'), body: t(['The impact study and the adapted drawings covered administration, operation and staff areas. The project was put on hold for more than six years; it was then approved and carried out, so the company could keep operating on its existing site within the health-surveillance requirements.'], ['O EIV e o projeto adaptado cobriram administração, operação e áreas dos funcionários. O projeto ficou congelado por mais de seis anos; depois foi aprovado e executado, e a empresa pôde continuar funcionando no próprio local, dentro das exigências da vigilância sanitária.']) },
     ],
   },
   {

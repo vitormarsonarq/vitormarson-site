@@ -1,0 +1,197 @@
+// Gera o site em dist/ a partir de src/. Sem dependências: `node build.mjs`.
+import { mkdirSync, rmSync, cpSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { site, ui, path as career, education, projects } from './src/content.mjs';
+
+const OUT = 'dist';
+rmSync(OUT, { recursive: true, force: true });
+mkdirSync(OUT, { recursive: true });
+cpSync('public', OUT, { recursive: true });
+cpSync('src/styles.css', join(OUT, 'styles.css'));
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+// URL (sem barra inicial) de cada página, por idioma
+const homeUrl = (l) => (l === 'en' ? '' : 'pt/');
+const projUrl = (p, l) => `${homeUrl(l)}${ui[l].workPath}/${p.slug[l]}/`;
+
+const art = `<svg class="art" viewBox="0 0 480 288" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect fill="var(--mint)" width="480" height="288"/><polygon fill="var(--logo-green)" points="32,72 192,72 112,240"/><rect fill="var(--logo-slate)" x="208" y="96" width="48" height="144"/><polygon fill="var(--logo-ochre)" points="272,96 368,96 320,192"/><rect fill="var(--logo-slate)" x="384" y="16" width="48" height="224"/><rect fill="var(--ink)" x="16" y="245" width="448" height="3"/></svg>`;
+
+function layout({ l, url, altUrl, title, desc, body, image }) {
+  const T = ui[l];
+  const depth = url.split('/').filter(Boolean).length;
+  const r = '../'.repeat(depth) || './';
+  const o = T.other;
+  const abs = (u) => `${site.domain}/${u}`;
+  return `<!doctype html>
+<html lang="${T.lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${abs(url)}">
+<link rel="alternate" hreflang="${T.lang}" href="${abs(url)}">
+<link rel="alternate" hreflang="${ui[o].lang}" href="${abs(altUrl)}">
+<link rel="alternate" hreflang="x-default" href="${abs(l === 'en' ? url : altUrl)}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${abs(url)}">
+${image ? `<meta property="og:image" content="${abs(image)}">` : ''}
+<link rel="icon" href="${r}logo/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Jost:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="${r}styles.css">
+</head>
+<body>
+<a class="skip" href="#main">${l === 'en' ? 'Skip to content' : 'Pular para o conteúdo'}</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="${r}${homeUrl(l)}"><img src="${r}logo/horizontal.svg" alt="Vitor Marson — ${esc(T.footer)}" width="218" height="64"></a>
+  <nav aria-label="${l === 'en' ? 'Main' : 'Principal'}">
+    <a href="${r}${homeUrl(l)}#work">${T.nav.work}</a>
+    <a href="${r}${homeUrl(l)}#about">${T.nav.about}</a>
+    <a href="${r}${homeUrl(l)}#contact">${T.nav.contact}</a>
+    <a class="lang" href="${r}${altUrl}" hreflang="${ui[o].lang}" lang="${ui[o].lang}" title="${T.otherName}">${T.otherLabel}</a>
+  </nav>
+</div></header>
+<main id="main">
+${body(r)}
+</main>
+<footer class="foot"><div class="wrap">
+  <span class="wordmark">vitor marson</span>
+  <span>${esc(T.footer)} · Berlin</span>
+  <span><a href="mailto:${site.email}">${site.email}</a> · <a href="${site.linkedin}" rel="me">LinkedIn</a></span>
+</div></footer>
+</body>
+</html>`;
+}
+
+const img = (r, src, alt, cls = '') => `<img class="${cls}" src="${r}${src}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
+
+function home(l) {
+  const T = ui[l];
+  const body = (r) => `
+<section class="hero wrap">
+  <div class="hero-text">
+    <p class="label">${esc(T.hero.label)}</p>
+    <h1 class="display">${esc(T.hero.title)}</h1>
+    <p class="lede">${esc(T.hero.lede)}</p>
+    <p class="ctas"><a class="btn" href="#work">${esc(T.hero.ctaWork)}</a> <a class="btn ghost" href="#contact">${esc(T.hero.ctaContact)}</a></p>
+  </div>
+  <div class="hero-art">${art}</div>
+</section>
+
+<section class="wrap figs" aria-label="${l === 'en' ? 'In numbers' : 'Em números'}">
+  ${T.figs.map(([n, s], i) => `<div${i === 0 ? ' class="o"' : ''}><b>${esc(n)}</b><span>${esc(s)}</span></div>`).join('')}
+</section>
+
+<section id="work" class="wrap block">
+  <p class="label">${esc(T.workLabel)}</p>
+  <h2 class="h2">${esc(T.workTitle)}</h2>
+  <div class="grid">
+    ${projects.map((p, i) => `<a class="card${i === 0 ? ' feature' : ''}" href="${r}${projUrl(p, l)}">
+      <div class="thumb${p.coverContain ? ' contain' : ''}${p.coverDark ? ' dark' : ''}">${img(r, p.cover, p.coverAlt[l])}</div>
+      <div class="card-text"><span class="num">${String(i + 1).padStart(2, '0')}</span><div>
+        <h3>${esc(p.title[l])}</h3><p class="kind">${esc(p.kind[l])}</p><p class="sum">${esc(p.summary[l])}</p></div></div>
+    </a>`).join('\n    ')}
+  </div>
+</section>
+
+<section id="about" class="wrap block about">
+  <div>
+    <p class="label">${esc(T.aboutLabel)}</p>
+    <h2 class="h2">${esc(T.aboutTitle)}</h2>
+    ${T.about.map((p) => `<p class="tx">${esc(p)}</p>`).join('\n    ')}
+    <p class="label sub">${esc(T.skillsLabel)}</p>
+    <div class="tags">${T.skills.map((s) => `<span class="tag">${esc(s)}</span>`).join('')}</div>
+    <dl class="meta wide">
+      <dt>${esc(T.toolsLabel)}</dt><dd>${esc(T.tools)}</dd>
+      <dt>${esc(T.langsLabel)}</dt><dd>${esc(T.langs)}</dd>
+    </dl>
+  </div>
+  <div>
+    <p class="label sub">${esc(T.pathLabel)}</p>
+    <ul class="idx">${career.map((c) => `<li><b>${c.years}</b><span>${esc(c[l][0])}<small>${esc(c[l][1])}</small></span><i>${esc(c[l][2])}</i></li>`).join('')}</ul>
+    <p class="label sub">${esc(T.eduLabel)}</p>
+    <ul class="idx">${education.map((c) => `<li><b>${c.years}</b><span>${esc(c[l][0])}<small>${esc(c[l][1])}</small></span><i></i></li>`).join('')}</ul>
+  </div>
+</section>
+
+<section id="contact" class="wrap block">
+  <div class="contact">
+    <div>
+      <p class="label">${esc(T.contactLabel)}</p>
+      <h2 class="h2">${esc(T.contactTitle)}</h2>
+      <p class="tx">${esc(T.contactText)}</p>
+      <p class="ctas"><a class="btn" href="mailto:${site.email}">${site.email}</a> <a class="btn ghost" href="${site.linkedin}" rel="me">LinkedIn</a></p>
+      <p class="cap">${esc(T.contactPlace)}</p>
+    </div>
+    <img class="logo" src="${r}logo/stacked.svg" alt="" width="220">
+  </div>
+</section>`;
+  return layout({ l, url: homeUrl(l), altUrl: homeUrl(T.other), title: T.metaTitle, desc: T.metaDesc, body, image: 'img/horiba/horiba01-5prop.jpg' });
+}
+
+function block(b, l, r) {
+  const fig = (it, cls = '') => `<figure class="${cls}"><div class="frame${it.contain ? ' contain' : ''}">${img(r, it.src, it.alt[l])}</div>${it.cap ? `<figcaption class="cap">${esc(it.cap[l])}</figcaption>` : ''}</figure>`;
+  switch (b.type) {
+    case 'text': return `<div class="pblock text"><p class="label">${esc(b.label[l])}</p><h2 class="h3">${esc(b.title[l])}</h2>${b.body[l].map((p) => `<p class="tx">${esc(p)}</p>`).join('')}</div>`;
+    case 'img': return fig(b, 'pblock');
+    case 'pair': return `<div class="pblock pair${b.dark ? ' dark' : ''}">${b.items.map((it) => fig(it)).join('')}</div>`;
+    case 'quote': return `<blockquote class="pblock quote"><b>${esc(b.who[l])}</b>“${esc(b.text[l])}”</blockquote>`;
+    case 'note': return `<div class="pblock note"><p class="label">${esc(b.label[l])}</p><p class="tx">${esc(b.text[l])}</p></div>`;
+  }
+  throw new Error(`bloco desconhecido: ${b.type}`);
+}
+
+function projectPage(p, i, l) {
+  const T = ui[l];
+  const next = projects[(i + 1) % projects.length];
+  const body = (r) => `
+<article>
+  <section class="popen wrap">
+    <div class="pcard">
+      <a class="back" href="${r}${homeUrl(l)}#work">${esc(T.backToWork)}</a>
+      <span class="num">${String(i + 1).padStart(2, '0')}</span>
+      <p class="label">${esc(p.kind[l])}</p>
+      <h1 class="display">${esc(p.title[l])}</h1>
+      <dl class="meta">${p.meta.map(([k, v]) => `<dt>${esc(k[l])}</dt><dd>${esc(v[l])}</dd>`).join('')}</dl>
+      ${p.intro[l].map((x) => `<p class="tx">${esc(x)}</p>`).join('\n      ')}
+      <div class="tags">${p.tags[l].map((s) => `<span class="tag">${esc(s)}</span>`).join('')}</div>
+    </div>
+    <div class="pimg${p.coverContain ? ' contain' : ''}${p.coverDark ? ' dark' : ''}"><img src="${r}${p.cover}" alt="${esc(p.coverAlt[l])}"><div class="diag"></div></div>
+  </section>
+  <div class="pbody wrap">
+    ${p.blocks.map((b) => block(b, l, r)).join('\n    ')}
+  </div>
+  <a class="next wrap" href="${r}${projUrl(next, l)}"><span class="label">${esc(T.next)}</span><span class="h3">${esc(next.title[l])} →</span></a>
+</article>`;
+  return layout({ l, url: projUrl(p, l), altUrl: projUrl(p, T.other), title: `${p.title[l]} — Vitor Marson Silva`, desc: p.summary[l], body, image: p.cover });
+}
+
+function notFound() {
+  // 404 fica na raiz; usa caminhos absolutos
+  const [a, b, c] = ui.en.notFound;
+  const [pa, pb, pc] = ui.pt.notFound;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>404 — Vitor Marson Silva</title>
+<link rel="icon" href="/logo/mark.svg"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Jost:wght@300;400&display=swap"><link rel="stylesheet" href="/styles.css"></head>
+<body><main class="wrap block nf"><img class="logo" src="/logo/horizontal.svg" alt="Vitor Marson" width="218"><p class="label">404</p><h1 class="display">${a}</h1><p class="tx">${b} <a href="/">${c}</a></p><p class="tx" lang="pt-BR">${pa} ${pb} <a href="/pt/">${pc}</a></p></main></body></html>`;
+}
+
+const write = (url, html) => {
+  const f = join(OUT, url, url.endsWith('.html') ? '' : 'index.html');
+  mkdirSync(dirname(f), { recursive: true });
+  writeFileSync(f, html);
+};
+
+let n = 0;
+for (const l of ['en', 'pt']) {
+  write(homeUrl(l), home(l)); n++;
+  projects.forEach((p, i) => { write(projUrl(p, l), projectPage(p, i, l)); n++; });
+}
+write('404.html', notFound());
+const urls = ['en', 'pt'].flatMap((l) => [homeUrl(l), ...projects.map((p) => projUrl(p, l))]);
+writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${site.domain}/${u}</loc></url>`).join('\n')}\n</urlset>\n`);
+writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${site.domain}/sitemap.xml\n`);
+console.log(`ok: ${n} páginas em ${OUT}/`);

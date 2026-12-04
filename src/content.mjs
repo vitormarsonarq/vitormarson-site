@@ -173,6 +173,34 @@ export const projects = [
     ],
   },
   {
+    id: 'web2021', cat: 'brand',
+    slug: t('website-2021', 'site-2021'),
+    title: t('Vitor Marson — website 2021', 'Vitor Marson — site 2021'),
+    kind: t('Graphic design · UX · UI · 2021', 'Design gráfico · UX · UI · 2021'),
+    cover: 'img/oldsite/home.jpg',
+    coverAlt: t('Home screen split in two: Architecture and Design', 'Tela inicial dividida em duas: Arquitetura e Design'),
+    summary: t('The website of my former practice: two paths, architecture and design, built around accessibility.', 'O site do meu antigo escritório: dois caminhos, arquitetura e design, pensados em torno da acessibilidade.'),
+    meta: [
+      [t('Client', 'Cliente'), t('Own practice, Brazil', 'Escritório próprio, Brasil')],
+      [t('Year', 'Ano'), t('2021', '2021')],
+      [t('Scope', 'Escopo'), t('UX research, information architecture, UI design, graphic design', 'Pesquisa de UX, arquitetura de informação, design de interface, design gráfico')],
+    ],
+    intro: t(
+      ['The website for my architecture and design practice in Brazil, designed during my postgraduate course in UX design. The home screen splits in two, so each visitor chooses a path from the first click: Architecture (in mint) or Design (in ochre).',
+       'Both paths share one structure: who we are, who the service is for, what to expect, services with a clear package card, partners, projects and contact. Accessibility was the core of the practice, so it is also the core of the interface: clear hierarchy, large icons with text and a step-by-step process.'],
+      ['O site do meu escritório de arquitetura e design no Brasil, criado durante a pós-graduação em UX Design. A tela inicial se divide em duas, para cada visitante escolher um caminho logo no primeiro clique: Arquitetura (em menta) ou Design (em ocre).',
+       'Os dois caminhos têm a mesma estrutura: quem somos, para quem é o serviço, o que esperar, serviços com um card de pacote claro, parceiros, projetos e contato. A acessibilidade era o centro do escritório, por isso também é o centro da interface: hierarquia clara, ícones grandes com texto e um processo passo a passo.']),
+    tags: t(['UX design', 'UI design', 'Information architecture', 'Accessibility'], ['UX design', 'UI design', 'Arquitetura de informação', 'Acessibilidade']),
+    blocks: [
+      { type: 'img', src: 'img/oldsite/design-hero.jpg', alt: t('Design path, welcome section with logo, text and side navigation', 'Caminho Design, seção de boas-vindas com logo, texto e navegação lateral'),
+        cap: t('Welcome section: logo, a short introduction and a fixed side menu with every section and contact channel.', 'Boas-vindas: logo, uma apresentação curta e um menu lateral fixo com todas as seções e canais de contato.') },
+      { type: 'img', src: 'img/oldsite/design-services.jpg', alt: t('Services list with icons and a selected service card', 'Lista de serviços com ícones e o card do serviço selecionado'),
+        cap: t('Services: choose a service on the left, its card opens on the right with what is included and one call to action.', 'Serviços: escolha um serviço à esquerda e o card abre à direita, com o que está incluído e uma única chamada para ação.') },
+      { type: 'img', src: 'img/oldsite/process.jpg', alt: t('Five-step process: payment, scheduling, meeting, preparation, delivery', 'Processo em cinco etapas: pagamento, agendamento, reunião, preparação, entrega'),
+        cap: t('The process in five steps, so a first-time client knows exactly what happens after buying.', 'O processo em cinco etapas, para quem contrata pela primeira vez saber exatamente o que acontece depois da compra.') },
+    ],
+  },
+  {
     id: 'kolsch', cat: 'brand',
     slug: t('kolsch-and-co', 'kolsch-and-co'),
     title: t('Kolsch & Co', 'Kolsch & Co'),
@@ -193,14 +221,11 @@ export const projects = [
     tags: t(['Logo design', 'E-book design', 'Social identity', 'Print'], ['Design de logo', 'Design de e-book', 'Identidade para redes', 'Impressos']),
     blocks: [
       { type: 'text', label: t('New Work Guide · e-book', 'New Work Guide · e-book'), title: t('A 150-tip guide that stays easy to navigate.', 'Um guia com mais de 150 dicas que continua fácil de navegar.'),
-        body: t(['Editorial identity for Thorsten Kolsch’s book on the future of work. Each part has its own colour (red for theory, yellow for the practical tips), carried by a bookmark ribbon that holds the page number, so readers always know where they are.'],
-                ['Identidade editorial para o livro de Thorsten Kolsch sobre o futuro do trabalho. Cada parte tem a sua cor (vermelho para a teoria, amarelo para as dicas práticas), levada por uma fita de marcador que traz o número da página, para o leitor sempre saber onde está.']) },
+        body: t(['Cover and editorial identity for Thorsten Kolsch’s book on the future of work. The bookmark ribbon on the cover returns inside: each part has its own colour, and the ribbon holds the page number, so readers always know where they are.'],
+                ['Capa e identidade editorial do livro de Thorsten Kolsch sobre o futuro do trabalho. A fita de marcador da capa volta no miolo: cada parte tem a sua cor, e a fita traz o número da página, para o leitor sempre saber onde está.']) },
       { type: 'pair', tall: true, items: [
-        { src: 'img/kolsch/nwg-contents.jpg', contain: true, alt: t('Table of contents with the red “Theorie” ribbon', 'Sumário com a fita vermelha “Theorie”'), cap: t('Contents: the ribbon names the part.', 'Sumário: a fita dá nome à parte.') },
-        { src: 'img/kolsch/nwg-chapter.jpg', alt: t('Chapter opener with a photo in the part colour', 'Abertura de capítulo com foto na cor da parte'), cap: t('Chapter opener: photo toned in the part colour.', 'Abertura de capítulo: foto tingida na cor da parte.') } ] },
-      { type: 'pair', tall: true, items: [
-        { src: 'img/kolsch/nwg-p18.jpg', contain: true, alt: t('Text page from part 1 with a two-colour heading', 'Página de texto da parte 1 com título em duas cores'), cap: t('Part 1, theory: two-colour headings.', 'Parte 1, teoria: títulos em duas cores.') },
-        { src: 'img/kolsch/nwg-p107.jpg', contain: true, alt: t('Tip page from part 2 in yellow with a line icon', 'Página de dica da parte 2 em amarelo com ícone de linha'), cap: t('Part 2, tips: yellow highlights and line icons.', 'Parte 2, dicas: destaques em amarelo e ícones de linha.') } ] },
+        { src: 'img/kolsch/nwg-cover.jpg', alt: t('New Work Guide book cover: large type on an ochre bookmark ribbon', 'Capa do livro New Work Guide: tipografia grande sobre uma fita de marcador ocre'), cap: t('Cover.', 'Capa.') },
+        { src: 'img/kolsch/nwg-p18.jpg', contain: true, alt: t('Text page from part 1 with a two-colour heading', 'Página de texto da parte 1 com título em duas cores'), cap: t('Text page: two-colour headings and the ribbon with the page number.', 'Página de texto: títulos em duas cores e a fita com o número da página.') } ] },
     ],
   },
   {

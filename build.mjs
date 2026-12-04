@@ -161,7 +161,7 @@ function home(l) {
   return layout({ l, url: homeUrl(l), altUrl: homeUrl(T.other), title: T.metaTitle, desc: T.metaDesc, body, image: 'img/horiba/horiba01-5prop.jpg' });
 }
 
-const FACTS = { client: ['Client', 'Cliente'], location: ['Location', 'Local'], year: ['Year', 'Ano'], area: ['Area', 'Área'], type: ['Type', 'Tipo'], role: ['My role', 'Meu papel'], status: ['Status', 'Situação'] };
+const FACTS = { client: ['Client', 'Cliente'], location: ['Location', 'Local'], year: ['Year', 'Ano'], area: ['Area', 'Área'], type: ['Type', 'Tipo'], role: ['My role', 'Meu papel'], team: ['Team', 'Equipe'], status: ['Status', 'Situação'] };
 const STEPS = { brief: ['Brief', 'Briefing'], concept: ['Concept', 'Conceito'], project: ['Project', 'Projeto'], result: ['Result', 'Resultado'] };
 const li = (l) => (l === 'en' ? 0 : 1);
 

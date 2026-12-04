@@ -44,8 +44,7 @@ function layout({ l, url, altUrl, title, desc, body, image }) {
 <meta property="og:url" content="${abs(url)}">
 ${image ? `<meta property="og:image" content="${abs(image)}">` : ''}
 <link rel="icon" href="${r}logo/mark.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Jost:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="${r}fonts/fonts.css">
 <link rel="stylesheet" href="${r}styles.css">
 </head>
 <body>
@@ -67,6 +66,7 @@ ${body(r)}
   <span class="wordmark">vitor marson</span>
   <span>${esc(T.footer)} · Berlin</span>
   <span><a href="mailto:${site.email}">${site.email}</a> · <a href="${site.linkedin}" rel="me">LinkedIn</a></span>
+  <span class="legal"><a href="${r}impressum/">Impressum</a> · <a href="${r}datenschutz/">${l === 'en' ? 'Privacy' : 'Privacidade'}</a></span>
 </div></footer>
 </body>
 </html>`;
@@ -210,9 +210,47 @@ function notFound() {
   const [a, b, c] = ui.en.notFound;
   const [pa, pb, pc] = ui.pt.notFound;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>404 — Vitor Marson Silva</title>
-<link rel="icon" href="/logo/mark.svg"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Jost:wght@300;400&display=swap"><link rel="stylesheet" href="/styles.css"></head>
+<link rel="icon" href="/logo/mark.svg"><link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/styles.css"></head>
 <body><main class="wrap block nf"><img class="logo" src="/logo/horizontal.svg" alt="Vitor Marson" width="218"><p class="label">404</p><h1 class="display">${a}</h1><p class="tx">${b} <a href="/">${c}</a></p><p class="tx" lang="pt-BR">${pa} ${pb} <a href="/pt/">${pc}</a></p></main></body></html>`;
 }
+
+
+// Páginas legais (Alemanha): Impressum e Datenschutzerklärung, em alemão com tradução em inglês
+const ADDR = ['Vitor Marson Silva', 'Winsstraße 16', '10405 Berlin', 'Deutschland'];
+function legalPage(slug, title, de, en) {
+  const body = () => `
+<section class="wrap block legal-page">
+  <p class="label">${title}</p>
+  <div class="legal-cols">
+    <div lang="de">${de}</div>
+    <div lang="en"><p class="label">English</p>${en}</div>
+  </div>
+</section>`;
+  return layout({ l: 'en', url: `${slug}/`, altUrl: `${slug}/`, title: `${title} — Vitor Marson Silva`, desc: title, body });
+}
+const mail = `<a href="mailto:${site.email}">${site.email}</a>`;
+const addr = `<p class="tx">${ADDR.join('<br>')}</p>`;
+const impressum = legalPage('impressum', 'Impressum',
+  `<h1 class="h2">Impressum</h1><p class="label sub">Angaben gemäß § 5 DDG</p>${addr}<p class="label sub">Kontakt</p><p class="tx">E-Mail: ${mail}</p>
+   <p class="label sub">Verantwortlich für den Inhalt</p><p class="tx">Vitor Marson Silva, Anschrift wie oben.</p>
+   <p class="tx small">Diese Website ist ein persönliches Portfolio. Für die Inhalte externer Links (z. B. LinkedIn) sind ausschließlich deren Betreiber verantwortlich.</p>`,
+  `<h2 class="h3">Legal notice</h2><p class="tx">Information according to § 5 of the German Digital Services Act (DDG):</p>${addr}<p class="tx">Email: ${mail}</p>
+   <p class="tx small">This website is a personal portfolio. The operators of linked external sites (e.g. LinkedIn) are solely responsible for their content.</p>`);
+const datenschutz = legalPage('datenschutz', 'Datenschutz',
+  `<h1 class="h2">Datenschutzerklärung</h1>
+   <p class="label sub">1. Verantwortlicher</p>${addr}<p class="tx">E-Mail: ${mail}</p>
+   <p class="label sub">2. Hosting</p><p class="tx">Diese Website wird bei GitHub Pages gehostet (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). Beim Aufruf der Seiten verarbeitet GitHub technisch notwendige Daten, insbesondere Ihre IP-Adresse, Datum und Uhrzeit des Zugriffs sowie Browser-Informationen, um die Website auszuliefern und ihre Sicherheit zu gewährleisten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer sicheren und stabilen Bereitstellung). Die Übermittlung in die USA stützt sich auf das EU-US Data Privacy Framework. Weitere Informationen: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
+   <p class="label sub">3. Keine Cookies, kein Tracking</p><p class="tx">Diese Website setzt keine Cookies, verwendet keine Analyse- oder Tracking-Dienste und lädt keine Inhalte von Drittanbietern. Die Schriftarten sind lokal eingebunden.</p>
+   <p class="label sub">4. Kontakt per E-Mail</p><p class="tx">Wenn Sie mir eine E-Mail schreiben, verarbeite ich Ihre Angaben nur, um Ihre Anfrage zu beantworten (Art. 6 Abs. 1 lit. b bzw. f DSGVO), und lösche sie, sobald sie dafür nicht mehr benötigt werden.</p>
+   <p class="label sub">5. Externe Links</p><p class="tx">Links zu anderen Websites (z. B. LinkedIn) werden erst beim Anklicken aufgerufen. Dann gelten die Datenschutzbestimmungen des jeweiligen Anbieters.</p>
+   <p class="label sub">6. Ihre Rechte</p><p class="tx">Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO). Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren, z. B. bei der Berliner Beauftragten für Datenschutz und Informationsfreiheit.</p>`,
+  `<h2 class="h3">Privacy policy</h2>
+   <p class="tx"><b>Controller:</b> Vitor Marson Silva, Winsstraße 16, 10405 Berlin, Germany, ${mail}.</p>
+   <p class="tx"><b>Hosting:</b> this site is hosted on GitHub Pages (GitHub, Inc., USA). When you visit it, GitHub processes technically necessary data such as your IP address, time of access and browser information to deliver the site and keep it secure (Art. 6(1)(f) GDPR). Transfers to the USA rely on the EU-US Data Privacy Framework.</p>
+   <p class="tx"><b>No cookies, no tracking:</b> no cookies, analytics or third-party content. Fonts are hosted locally.</p>
+   <p class="tx"><b>Email:</b> if you write to me, I use your data only to answer you and delete it when it is no longer needed.</p>
+   <p class="tx"><b>External links</b> (e.g. LinkedIn) are only loaded when you click them; the provider’s privacy policy then applies.</p>
+   <p class="tx"><b>Your rights:</b> access, rectification, erasure, restriction, portability and objection (Art. 15–21 GDPR), and the right to complain to a data protection authority.</p>`);
 
 const write = (url, html) => {
   const f = join(OUT, url, url.endsWith('.html') ? '' : 'index.html');
@@ -227,7 +265,8 @@ for (const l of ['en', 'pt']) {
   projects.forEach((p, i) => { write(projUrl(p, l), projectPage(p, i, l)); n++; });
 }
 write('404.html', notFound());
+write('impressum/', impressum); write('datenschutz/', datenschutz); n += 2;
 const urls = ['en', 'pt'].flatMap((l) => [homeUrl(l), catUrl('arch', l), catUrl('brand', l), ...projects.map((p) => projUrl(p, l))]);
-writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${site.domain}/${u}</loc></url>`).join('\n')}\n</urlset>\n`);
+writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...urls, 'impressum/', 'datenschutz/'].map((u) => `  <url><loc>${site.domain}/${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${site.domain}/sitemap.xml\n`);
 console.log(`ok: ${n} páginas em ${OUT}/`);

@@ -153,3 +153,28 @@ dl.meta.wide{margin-top:28px}
   .idx i{display:none}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.thumb img{transition:none}}
+
+/* portfolio page */
+.thumb{position:relative}
+.cat{position:absolute;top:12px;left:12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;padding:3px 9px;border-radius:2px}
+.cat-arch{background:var(--mint);color:var(--ink)}
+.cat-brand{background:var(--ochre);color:var(--ink)}
+.pf-hero{padding-top:clamp(40px,7vw,88px)}
+.pf-hero h1{font-size:clamp(40px,5.6vw,68px);max-width:16ch}
+.switch{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.5vw,32px);margin-top:44px}
+.sw{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:18px;text-decoration:none;padding:26px 28px;border:1px solid var(--line);background:var(--paper-raised)}
+.sw .label{grid-row:1/3;font-family:var(--display);font-size:44px;font-weight:300;letter-spacing:0;margin:0;line-height:1;color:var(--logo-green)}
+.sw-brand .label{color:var(--logo-ochre)}
+.sw b{font-family:var(--display);font-weight:400;font-size:26px;line-height:1.1}
+.sw small{font-size:14px;color:var(--ink-muted)}
+.sw-arch{border-top:4px solid var(--logo-green)}
+.sw-brand{border-top:4px solid var(--logo-ochre)}
+.sw:hover{background:var(--mint)}
+.pf-head{display:grid;grid-template-columns:1fr 1.2fr;gap:24px 48px;align-items:end;margin-bottom:36px;padding-top:28px}
+.pf-arch .pf-head{border-top:4px solid var(--logo-green)}
+.pf-brand .pf-head{border-top:4px solid var(--logo-ochre)}
+.pf-head .label{grid-column:1/-1;margin:0}
+.pf-head .h2{margin:0}
+.pf-head .tx{margin:0}
+.pf-note{margin-top:clamp(24px,3vw,40px)}
+@media (max-width:640px){.switch,.pf-head{grid-template-columns:1fr}}

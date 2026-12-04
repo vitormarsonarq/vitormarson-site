@@ -14,6 +14,10 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 // URL (sem barra inicial) de cada página, por idioma
 const homeUrl = (l) => (l === 'en' ? '' : 'pt/');
 const projUrl = (p, l) => `${homeUrl(l)}${ui[l].workPath}/${p.slug[l]}/`;
+const pfUrl = (l) => `${homeUrl(l)}portfolio/`;
+const inCat = (cat) => projects.filter((p) => p.cat === cat);
+const numOf = (p) => String(inCat(p.cat).indexOf(p) + 1).padStart(2, '0');
+const HOME_PICKS = ['horiba', 'baronesa', 'cplus', 'vm', 'kolsch'];
 
 const art = `<svg class="art" viewBox="0 0 480 288" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect fill="var(--mint)" width="480" height="288"/><polygon fill="var(--logo-green)" points="32,72 192,72 112,240"/><rect fill="var(--logo-slate)" x="208" y="96" width="48" height="144"/><polygon fill="var(--logo-ochre)" points="272,96 368,96 320,192"/><rect fill="var(--logo-slate)" x="384" y="16" width="48" height="224"/><rect fill="var(--ink)" x="16" y="245" width="448" height="3"/></svg>`;
 
@@ -49,7 +53,7 @@ ${image ? `<meta property="og:image" content="${abs(image)}">` : ''}
 <header class="top"><div class="wrap">
   <a class="brand" href="${r}${homeUrl(l)}"><img src="${r}logo/horizontal.svg" alt="Vitor Marson — ${esc(T.footer)}" width="218" height="64"></a>
   <nav aria-label="${l === 'en' ? 'Main' : 'Principal'}">
-    <a href="${r}${homeUrl(l)}#work">${T.nav.work}</a>
+    <a href="${r}${pfUrl(l)}">${T.nav.work}</a>
     <a href="${r}${homeUrl(l)}#about">${T.nav.about}</a>
     <a href="${r}${homeUrl(l)}#contact">${T.nav.contact}</a>
     <a class="lang" href="${r}${altUrl}" hreflang="${ui[o].lang}" lang="${ui[o].lang}" title="${T.otherName}">${T.otherLabel}</a>
@@ -65,6 +69,40 @@ ${body(r)}
 </div></footer>
 </body>
 </html>`;
+}
+
+function card(p, l, r, feature = false) {
+  const tag = p.cat === 'brand' ? (l === 'en' ? 'Branding' : 'Branding') : (l === 'en' ? 'Architecture' : 'Arquitetura');
+  return `<a class="card${feature ? ' feature' : ''}" href="${r}${projUrl(p, l)}">
+      <div class="thumb${p.coverContain ? ' contain' : ''}${p.coverDark ? ' dark' : ''}">${img(r, p.cover, p.coverAlt[l])}<span class="cat cat-${p.cat}">${tag}</span></div>
+      <div class="card-text"><span class="num">${numOf(p)}</span><div>
+        <h3>${esc(p.title[l])}</h3><p class="kind">${esc(p.kind[l])}</p><p class="sum">${esc(p.summary[l])}</p></div></div>
+    </a>`;
+}
+
+function portfolio(l) {
+  const T = ui[l], P = T.pf;
+  const sec = (S, cat, extra = '') => `
+<section id="${S.id}" class="wrap block pf-sec pf-${cat}">
+  <div class="pf-head"><p class="label">${esc(S.label)}</p><h2 class="h2">${esc(S.title)}</h2><p class="tx">${esc(S.text)}</p></div>
+  <div class="grid">
+    ${inCat(cat).map((p) => card(p, l, r0)).join('\n    ')}
+  </div>${extra}
+</section>`;
+  let r0;
+  const body = (r) => { r0 = r; return `
+<section class="wrap pf-hero">
+  <p class="label">${esc(P.label)}</p>
+  <h1 class="display">${esc(P.h1)}</h1>
+  <p class="lede">${esc(P.lede)}</p>
+  <div class="switch">
+    <a href="#${P.arch.id}" class="sw sw-arch"><span class="label">A</span><b>${esc(P.arch.title)}</b><small>${inCat('arch').length} ${l === 'en' ? 'projects' : 'projetos'}</small></a>
+    <a href="#${P.brand.id}" class="sw sw-brand"><span class="label">B</span><b>${esc(P.brand.title)}</b><small>${inCat('brand').length} ${l === 'en' ? 'projects' : 'projetos'}</small></a>
+  </div>
+</section>
+${sec(P.arch, 'arch')}
+${sec(P.brand, 'brand', `\n  <div class="note pf-note"><p class="label">${esc(P.eduki[0])}</p><p class="tx">${esc(P.eduki[1])}</p></div>`)}`; };
+  return layout({ l, url: pfUrl(l), altUrl: pfUrl(T.other), title: P.title, desc: P.desc, body, image: 'img/horiba/horiba01-5prop.jpg' });
 }
 
 const img = (r, src, alt, cls = '') => `<img class="${cls}" src="${r}${src}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
@@ -90,12 +128,9 @@ function home(l) {
   <p class="label">${esc(T.workLabel)}</p>
   <h2 class="h2">${esc(T.workTitle)}</h2>
   <div class="grid">
-    ${projects.map((p, i) => `<a class="card${i === 0 ? ' feature' : ''}" href="${r}${projUrl(p, l)}">
-      <div class="thumb${p.coverContain ? ' contain' : ''}${p.coverDark ? ' dark' : ''}">${img(r, p.cover, p.coverAlt[l])}</div>
-      <div class="card-text"><span class="num">${String(i + 1).padStart(2, '0')}</span><div>
-        <h3>${esc(p.title[l])}</h3><p class="kind">${esc(p.kind[l])}</p><p class="sum">${esc(p.summary[l])}</p></div></div>
-    </a>`).join('\n    ')}
+    ${HOME_PICKS.map((id, i) => card(projects.find((p) => p.id === id), l, r, i === 0)).join('\n    ')}
   </div>
+  <p class="ctas"><a class="btn" href="${r}${pfUrl(l)}">${esc(T.seeAll)} →</a></p>
 </section>
 
 <section id="about" class="wrap block about">
@@ -134,7 +169,7 @@ function home(l) {
 }
 
 function block(b, l, r) {
-  const fig = (it, cls = '') => `<figure class="${cls}"><div class="frame${it.contain ? ' contain' : ''}">${img(r, it.src, it.alt[l])}</div>${it.cap ? `<figcaption class="cap">${esc(it.cap[l])}</figcaption>` : ''}</figure>`;
+  const fig = (it, cls = '') => `<figure class="${cls}"><div class="frame${it.contain ? ' contain' : ''}"${it.bg ? ` style="background:${it.bg};border-color:${it.bg}"` : ''}>${img(r, it.src, it.alt[l])}</div>${it.cap ? `<figcaption class="cap">${esc(it.cap[l])}</figcaption>` : ''}</figure>`;
   switch (b.type) {
     case 'text': return `<div class="pblock text"><p class="label">${esc(b.label[l])}</p><h2 class="h3">${esc(b.title[l])}</h2>${b.body[l].map((p) => `<p class="tx">${esc(p)}</p>`).join('')}</div>`;
     case 'img': return fig(b, 'pblock');
@@ -147,13 +182,15 @@ function block(b, l, r) {
 
 function projectPage(p, i, l) {
   const T = ui[l];
-  const next = projects[(i + 1) % projects.length];
+  const list = inCat(p.cat);
+  const next = list[(list.indexOf(p) + 1) % list.length];
+  const anchor = p.cat === 'brand' ? T.pf.brand.id : T.pf.arch.id;
   const body = (r) => `
 <article>
   <section class="popen wrap">
     <div class="pcard">
-      <a class="back" href="${r}${homeUrl(l)}#work">${esc(T.backToWork)}</a>
-      <span class="num">${String(i + 1).padStart(2, '0')}</span>
+      <a class="back" href="${r}${pfUrl(l)}#${anchor}">${esc(T.backToWork)}</a>
+      <span class="num">${numOf(p)}</span>
       <p class="label">${esc(p.kind[l])}</p>
       <h1 class="display">${esc(p.title[l])}</h1>
       <dl class="meta">${p.meta.map(([k, v]) => `<dt>${esc(k[l])}</dt><dd>${esc(v[l])}</dd>`).join('')}</dl>
@@ -188,10 +225,11 @@ const write = (url, html) => {
 let n = 0;
 for (const l of ['en', 'pt']) {
   write(homeUrl(l), home(l)); n++;
+  write(pfUrl(l), portfolio(l)); n++;
   projects.forEach((p, i) => { write(projUrl(p, l), projectPage(p, i, l)); n++; });
 }
 write('404.html', notFound());
-const urls = ['en', 'pt'].flatMap((l) => [homeUrl(l), ...projects.map((p) => projUrl(p, l))]);
+const urls = ['en', 'pt'].flatMap((l) => [homeUrl(l), pfUrl(l), ...projects.map((p) => projUrl(p, l))]);
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${site.domain}/${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${site.domain}/sitemap.xml\n`);
 console.log(`ok: ${n} páginas em ${OUT}/`);

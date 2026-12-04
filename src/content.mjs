@@ -12,7 +12,7 @@ export const ui = {
   en: {
     lang: 'en', other: 'pt', otherLabel: 'PT', otherName: 'Português',
     workPath: 'work',
-    nav: { work: 'Work', about: 'About', contact: 'Contact' },
+    nav: { work: 'Portfolio', about: 'About', contact: 'Contact' },
     metaTitle: 'Vitor Marson Silva — Architecture & Design',
     metaDesc: 'Architect and spatial designer in Berlin. Retail spaces, trade-fair stands and brand environments, from first sketch to construction drawings.',
     hero: {
@@ -28,7 +28,18 @@ export const ui = {
       ['18,000 m²', 'linear park, public space'],
     ],
     workLabel: '01 — Selected work',
-    workTitle: 'From a corner stand to a public park.',
+    workTitle: 'Spaces and brands, from a corner stand to a public park.',
+    seeAll: 'See full portfolio',
+    pf: {
+      title: 'Portfolio — Vitor Marson Silva',
+      desc: 'Architecture & spatial design and branding work by Vitor Marson Silva.',
+      label: 'Portfolio',
+      h1: 'Two disciplines, one way of working.',
+      lede: 'Architecture gives a brand a place; branding gives a place a voice. Here the work is split in two, so you can go straight to what you need.',
+      arch: { id: 'architecture', label: 'A — Architecture & spatial design', title: 'Architecture', text: 'Retail and hospitality spaces, trade-fair stands, workplaces and public space, from concept to construction drawings.' },
+      brand: { id: 'branding', label: 'B — Branding & graphic design', title: 'Branding', text: 'Identities, brand systems, editorial and campaign design for digital and print.' },
+      eduki: ['eduki · Berlin · 2021–26', 'Brand & media design for an education marketplace: key visuals, campaign toolkits, motion, guidelines and templates. Not shown here; examples on request.'],
+    },
     aboutLabel: '02 — About',
     aboutTitle: 'Architect by training, brand designer by practice.',
     about: [
@@ -48,7 +59,7 @@ export const ui = {
     contactTitle: "Let's talk about your space.",
     contactText: 'Retail, trade fairs, hospitality or a brand that needs a physical home: write to me and tell me about the project.',
     contactPlace: 'Based in Berlin · EU citizen',
-    backToWork: '← All work',
+    backToWork: '← Portfolio',
     next: 'Next project',
     footer: 'Architecture & Design',
     notFound: ['Page not found.', 'This page does not exist, or it moved.', 'Back to the home page'],
@@ -56,7 +67,7 @@ export const ui = {
   pt: {
     lang: 'pt-BR', other: 'en', otherLabel: 'EN', otherName: 'English',
     workPath: 'projetos',
-    nav: { work: 'Projetos', about: 'Sobre', contact: 'Contato' },
+    nav: { work: 'Portfólio', about: 'Sobre', contact: 'Contato' },
     metaTitle: 'Vitor Marson Silva — Arquitetura & Design',
     metaDesc: 'Arquiteto e designer de espaços em Berlim. Lojas, estandes de feira e ambientes de marca, do primeiro croqui ao projeto executivo.',
     hero: {
@@ -72,7 +83,18 @@ export const ui = {
       ['18.000 m²', 'parque linear, espaço público'],
     ],
     workLabel: '01 — Projetos',
-    workTitle: 'De um estande de esquina a um parque público.',
+    workTitle: 'Espaços e marcas, de um estande de esquina a um parque público.',
+    seeAll: 'Ver portfólio completo',
+    pf: {
+      title: 'Portfólio — Vitor Marson Silva',
+      desc: 'Projetos de arquitetura, design de espaços e branding de Vitor Marson Silva.',
+      label: 'Portfólio',
+      h1: 'Duas disciplinas, um jeito de trabalhar.',
+      lede: 'A arquitetura dá um lugar à marca; o branding dá voz ao lugar. Aqui o trabalho está dividido em dois, para você ir direto ao que precisa.',
+      arch: { id: 'arquitetura', label: 'A — Arquitetura & design de espaços', title: 'Arquitetura', text: 'Lojas, gastronomia, estandes de feira, espaços corporativos e espaço público, do conceito ao projeto executivo.' },
+      brand: { id: 'branding', label: 'B — Branding & design gráfico', title: 'Branding', text: 'Identidades visuais, sistemas de marca, design editorial e de campanhas para digital e impresso.' },
+      eduki: ['eduki · Berlim · 2021–26', 'Design de marca e mídia para um marketplace de educação: key visuals, kits de campanha, motion, guias e templates. Não exibido aqui; exemplos sob consulta.'],
+    },
     aboutLabel: '02 — Sobre',
     aboutTitle: 'Arquiteto de formação, designer de marca na prática.',
     about: [
@@ -92,7 +114,7 @@ export const ui = {
     contactTitle: 'Vamos conversar sobre o seu espaço.',
     contactText: 'Loja, estande, café, restaurante ou uma marca que precisa de um espaço físico: me escreva contando sobre o projeto. Atendo clientes no Brasil à distância.',
     contactPlace: 'Baseado em Berlim · cidadão da UE',
-    backToWork: '← Todos os projetos',
+    backToWork: '← Portfólio',
     next: 'Próximo projeto',
     footer: 'Arquitetura & Design',
     notFound: ['Página não encontrada.', 'Esta página não existe ou mudou de endereço.', 'Voltar para o início'],
@@ -118,8 +140,61 @@ export const education = [
 const t = (en, pt) => ({ en, pt });
 
 export const projects = [
+
   {
-    id: 'horiba',
+    id: 'vm', cat: 'brand',
+    slug: t('personal-brand', 'marca-pessoal'),
+    title: t('Vitor Marson — personal brand', 'Vitor Marson — marca pessoal'),
+    kind: t('Identity · Brand system · 2021 → 2026', 'Identidade · Sistema de marca · 2021 → 2026'),
+    cover: 'logo/horizontal.svg', coverContain: true,
+    coverAlt: t('The Horizonte logo: V, two columns and a hanging triangle on a ground line', 'O logo Horizonte: V, duas colunas e um triângulo suspenso sobre uma linha de chão'),
+    summary: t('Redesigning my own mark: the VM letters rebuilt as a skyline, and the system behind this site.', 'O redesenho da minha própria marca: as letras VM reconstruídas como um horizonte, e o sistema por trás deste site.'),
+    meta: [
+      [t('Client', 'Cliente'), t('Own practice', 'Escritório próprio')],
+      [t('Year', 'Ano'), t('2021, redesigned 2026', '2021, redesenhada em 2026')],
+      [t('Scope', 'Escopo'), t('Logo, colour, type, templates for CV, portfolio and web', 'Logo, cores, tipografia, modelos de CV, portfólio e web')],
+    ],
+    intro: t(
+      ['In 2021 I drew a monogram for my practice: the V and the M folded into one triangle. It worked on a business card, less so in small sizes, on dark grounds or in black and white.',
+       'For 2026 I rebuilt the VM letters as a skyline: a V, two columns and a hanging triangle for the M, standing on one ground line. Same palette, deepened so every shape keeps 3:1 contrast on light and dark grounds and reads for colour-blind viewers.'],
+      ['Em 2021 desenhei um monograma para o meu escritório: o V e o M dobrados num único triângulo. Funcionava no cartão de visita, menos em tamanhos pequenos, em fundos escuros ou em preto e branco.',
+       'Para 2026 reconstruí as letras VM como um horizonte: um V, duas colunas e um triângulo suspenso no lugar do M, sobre uma única linha de chão. A mesma paleta, aprofundada para que cada forma mantenha contraste de 3:1 em fundos claros e escuros e seja legível para daltônicos.']),
+    tags: t(['Logo design', 'Brand system', 'Accessibility', 'Templates'], ['Design de logo', 'Sistema de marca', 'Acessibilidade', 'Templates']),
+    blocks: [
+      { type: 'pair', items: [
+        { src: 'img/vm/logo-2021.png', contain: true, alt: t('The 2021 monogram', 'O monograma de 2021'), cap: t('2021: the first monogram.', '2021: o primeiro monograma.') },
+        { src: 'logo/stacked.svg', contain: true, alt: t('The 2026 Horizonte logo, stacked', 'O logo Horizonte 2026, versão vertical'), cap: t('2026: Horizonte.', '2026: Horizonte.') } ] },
+      { type: 'pair', items: [
+        { src: 'logo/horizontal-dark.svg', contain: true, bg: '#151C1E', alt: t('Horizonte logo on a dark ground', 'Logo Horizonte em fundo escuro'), cap: t('On dark grounds.', 'Em fundo escuro.') },
+        { src: 'logo/mono.svg', contain: true, alt: t('Horizonte logo in one colour', 'Logo Horizonte em uma cor'), cap: t('One colour, for print and stamps.', 'Uma cor, para impressão e carimbos.') } ] },
+      { type: 'note', label: t('The system', 'O sistema'),
+        text: t('Paper, ink, mint, ochre and slate; Jost for display and DM Sans for text. The same tokens run my CV, cover letters, portfolio decks and this website.',
+                'Papel, tinta, menta, ocre e ardósia; Jost para títulos e DM Sans para textos. Os mesmos tokens estão no meu CV, nas cartas, nos portfólios e neste site.') },
+    ],
+  },
+  {
+    id: 'kolsch', cat: 'brand',
+    slug: t('kolsch-and-co', 'kolsch-and-co'),
+    title: t('Kolsch & Co', 'Kolsch & Co'),
+    kind: t('Freelance · Brand & editorial · 2019–21', 'Freelancer · Marca e editorial · 2019–21'),
+    cover: 'img/kolsch-newworkguide.jpg',
+    coverAlt: t('Chapter opener from the New Work Guide e-book', 'Abertura de capítulo do e-book New Work Guide'),
+    summary: t('Logos, social identities, an e-book and print for an online marketing agency, working remotely.', 'Logos, identidades para redes sociais, um e-book e peças impressas para uma agência de marketing digital, à distância.'),
+    meta: [
+      [t('Client', 'Cliente'), t('Kolsch & Co (formerly Thokomedia), Tallinn', 'Kolsch & Co (antiga Thokomedia), Tallinn')],
+      [t('Years', 'Período'), t('Dec 2019 – Aug 2021', 'dez 2019 – ago 2021')],
+      [t('Projects', 'Projetos'), t('New Work Guide, Carryme.to, Mein Biolädchen', 'New Work Guide, Carryme.to, Mein Biolädchen')],
+    ],
+    intro: t(
+      ['Freelance designer for an online and content-marketing agency: logos, brand books and guidelines, social media identities, an e-book identity, video, and website and app wireframes based on user-experience research.',
+       'For the organic shop Mein Biolädchen I designed print pieces such as billboards and flyers.'],
+      ['Designer freelancer para uma agência de marketing digital e de conteúdo: logos, brand books e guias, identidades para redes sociais, a identidade de um e-book, vídeo e wireframes de sites e apps a partir de pesquisa de experiência do usuário.',
+       'Para a loja de orgânicos Mein Biolädchen criei peças impressas, como outdoors e flyers.']),
+    tags: t(['E-book design', 'Social identity', 'Wireframes', 'Print'], ['Design de e-book', 'Identidade para redes', 'Wireframes', 'Impressos']),
+    blocks: [],
+  },
+  {
+    id: 'horiba', cat: 'arch',
     slug: t('horiba-scientific-stand', 'estande-horiba-scientific'),
     title: t('Horiba Scientific', 'Horiba Scientific'),
     kind: t('Case study · Trade-fair stand · 2017', 'Estudo de caso · Estande de feira · 2017'),
@@ -181,7 +256,7 @@ export const projects = [
     ],
   },
   {
-    id: 'baronesa',
+    id: 'baronesa', cat: 'arch',
     slug: t('baronesa-cafe-bar', 'baronesa-cafe-bar'),
     title: t('Baronesa Café Bar', 'Baronesa Café Bar'),
     kind: t('Hospitality · Adaptive reuse · 500 m²', 'Gastronomia · Retrofit · 500 m²'),
@@ -208,7 +283,7 @@ export const projects = [
     ],
   },
   {
-    id: 'cplus',
+    id: 'cplus', cat: 'arch',
     slug: t('cplus-stands', 'cplus-estandes'),
     title: t('Cplus Stands', 'Cplus Estandes'),
     kind: t('Trade fairs · Ephemeral architecture · 2017', 'Feiras · Arquitetura efêmera · 2017'),
@@ -237,7 +312,7 @@ export const projects = [
     ],
   },
   {
-    id: 'capua',
+    id: 'capua', cat: 'arch',
     slug: t('capua-factory', 'fabrica-capua'),
     title: t('Capua Factory', 'Fábrica Capua'),
     kind: t('Workplace · Industrial · 4,000 m²', 'Corporativo · Industrial · 4.000 m²'),
@@ -265,7 +340,7 @@ export const projects = [
     ],
   },
   {
-    id: 'cassununga',
+    id: 'cassununga', cat: 'arch',
     slug: t('cassununga-park', 'parque-cassununga'),
     title: t('Cassununga Park', 'Parque Cassununga'),
     kind: t('Public space · Landscape · ~18,000 m²', 'Espaço público · Paisagismo · ~18.000 m²'),

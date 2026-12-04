@@ -32,6 +32,8 @@ function layout({ l, url, altUrl, title, desc, body, image }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${abs(url)}">
@@ -212,7 +214,7 @@ function notFound() {
   // 404 fica na raiz; usa caminhos absolutos
   const [a, b, c] = ui.en.notFound;
   const [pa, pb, pc] = ui.pt.notFound;
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>404 — Vitor Marson Silva</title>
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><title>404 — Vitor Marson Silva</title>
 <link rel="icon" href="/logo/mark.svg"><link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/styles.css"></head>
 <body><main class="wrap block nf"><img class="logo" src="/logo/horizontal.svg" alt="Vitor Marson" width="218"><p class="label">404</p><h1 class="display">${a}</h1><p class="tx">${b} <a href="/">${c}</a></p><p class="tx" lang="pt-BR">${pa} ${pb} <a href="/pt/">${pc}</a></p></main></body></html>`;
 }

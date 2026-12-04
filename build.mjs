@@ -136,12 +136,9 @@ function home(l) {
     <p class="label sub">${esc(T.skillsLabel)}</p>
     <div class="tags">${T.skills.map((s) => `<span class="tag">${esc(s)}</span>`).join('')}</div>
     <p class="label sub">${esc(T.toolsLabel)}</p>
-    <dl class="meta wide tools">
-      ${T.tools.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}
-    </dl>
-    <dl class="meta wide">
-      <dt>${esc(T.langsLabel)}</dt><dd>${esc(T.langs)}</dd>
-    </dl>
+    <div class="toolset">
+      ${[...T.tools, [T.langsLabel, T.langs]].map(([k, v]) => `<div class="toolgrp"><p class="tl">${esc(k)}</p><ul class="chips">${v.split(' · ').map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('\n      ')}
+    </div>
   </div>
   <div>
     <p class="label sub">${esc(T.pathLabel)}</p>

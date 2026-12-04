@@ -282,6 +282,7 @@ export const projects = [
       client: t('Horiba Scientific, via Cplus Stands', 'Horiba Scientific, via Cplus Stands'),
       location: t('Campos do Jordão, Brazil', 'Campos do Jordão, SP'),
       year: t('2017 (25 Oct – 14 Nov)', '2017 (25 out – 14 nov)'),
+      area: t('~24 m²', '~24 m²'),
       type: t('Custom trade-fair stand, corner plot', 'Estande sob medida, lote de esquina'),
       role: t('Concept, 3D, renders and plans for every version', 'Conceito, 3D, renders e plantas de todas as versões'),
       status: t('Built', 'Construído'),

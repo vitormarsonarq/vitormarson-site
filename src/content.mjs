@@ -405,13 +405,13 @@ export const projects = [
     kind: t('Factory · Jacareí', 'Fábrica · Jacareí'),
     cover: 'img/capua-3d.jpg', coverContain: true,
     coverAlt: t('Capua factory, 3D model', 'Fábrica Capua, modelo 3D'),
-    summary: t('Adapting a working factory to the health-surveillance rules, room by room, with a neighbourhood impact study.', 'Adaptar uma fábrica em funcionamento às regras da vigilância sanitária, ambiente por ambiente, com um estudo de impacto de vizinhança.'),
+    summary: t('Adapting a working factory to the health-surveillance rules, room by room, with a Neighbourhood Impact Study.', 'Adaptar uma fábrica em funcionamento às regras da vigilância sanitária, ambiente por ambiente, com um estudo de impacto de vizinhança.'),
     facts: {
       client: t('Capua, electronic components', 'Capua, componentes eletrônicos'),
       location: t('Jacareí, São Paulo, Brazil', 'Jacareí, SP'),
       area: t('4,000 m²', '4.000 m²'),
       type: t('Industrial · regularisation of an existing plant', 'Industrial · regularização de fábrica existente'),
-      role: t('Neighbourhood impact study (EIV); design and adaptation of every area to the health-surveillance rules', 'Estudo de Impacto de Vizinhança (EIV); desenho e adaptação de todos os ambientes às regras da vigilância sanitária'),
+      role: t('Neighbourhood Impact Study (EIV, Estudo de Impacto de Vizinhança); design and adaptation of every area to the health-surveillance rules', 'Estudo de Impacto de Vizinhança (EIV); desenho e adaptação de todos os ambientes às regras da vigilância sanitária'),
       team: t('With architect Claudia Bruni', 'Com a arquiteta Claudia Bruni'),
     },
     intro: t(
@@ -419,11 +419,11 @@ export const projects = [
        'Accessibility upgrades and a clear separation between clean and operational areas brought the building into compliance and left room to grow.'],
       ['Uma fábrica de componentes eletrônicos cujo layout e estrutura já não atendiam às normas legais, sanitárias e de acessibilidade. O projeto reorganizou administração, fluxo de produção, restaurante e estacionamento em torno da operação real da empresa.',
        'Adequações de acessibilidade e uma separação clara entre áreas limpas e operacionais regularizaram o edifício e deixaram espaço para crescer.']),
-    tags: t(['Industrial', 'Health regulations', 'Impact study (EIV)', 'Space planning'], ['Industrial', 'Vigilância sanitária', 'EIV', 'Planejamento de espaços']),
+    tags: t(['Industrial', 'Health regulations', 'Neighbourhood Impact Study', 'Space planning'], ['Industrial', 'Vigilância sanitária', 'EIV', 'Planejamento de espaços']),
     blocks: [
       { type: 'step', key: 'brief', title: t('A factory already running, out of step with the rules.', 'Uma fábrica já em funcionamento, fora das regras.'), body: t(['Capua, an electronic components company, already operated on the site. To keep working there it had to meet the requirements of the health-surveillance authority (vigilância sanitária), in every part of the building.'], ['A Capua, empresa de componentes eletrônicos, já funcionava no local. Para continuar ali, precisava atender às exigências da vigilância sanitária em todas as partes do edifício.']) },
       { type: 'step', key: 'concept', title: t('Every room to the current rules.', 'Cada ambiente conforme as regras vigentes.'), body: t(['Instead of a new building, adapt the existing one: go through each area, from administration and production to staff support such as the canteen, and redesign it to the current health-surveillance rules while the company kept operating.'], ['Em vez de um prédio novo, adaptar o existente: passar por cada área, da administração e da operação ao apoio aos funcionários, como o refeitório, e redesenhá-la conforme as regras vigentes da vigilância sanitária, com a empresa em funcionamento.']) },
-      { type: 'step', key: 'project', title: t('Impact study and full drawing set.', 'Estudo de impacto e projeto completo.'), body: t(['Working with architect Claudia Bruni, I developed the neighbourhood impact study (EIV) and helped design and adapt the whole project: floor plans, sections, elevations and door, window, lighting and ventilation schedules at 1:100.'], ['Em parceria com a arquiteta Claudia Bruni, desenvolvi o Estudo de Impacto de Vizinhança (EIV) e ajudei a desenhar e adaptar todo o projeto: plantas, cortes, fachadas e quadros de esquadrias, iluminação e ventilação em 1:100.']) },
+      { type: 'step', key: 'project', title: t('Neighbourhood Impact Study and full drawing set.', 'Estudo de impacto e projeto completo.'), body: t(['Working with architect Claudia Bruni, I developed the Neighbourhood Impact Study (EIV, required by Brazilian law for projects that affect their surroundings) and helped design and adapt the whole project: floor plans, sections, elevations and door, window, lighting and ventilation schedules at 1:100.'], ['Em parceria com a arquiteta Claudia Bruni, desenvolvi o Estudo de Impacto de Vizinhança (EIV) e ajudei a desenhar e adaptar todo o projeto: plantas, cortes, fachadas e quadros de esquadrias, iluminação e ventilação em 1:100.']) },
       { type: 'img', src: 'img/drawing-A10.jpg', contain: true, alt: t('Floor plan and sections', 'Planta e cortes'),
         cap: t('Regularisation and extension project: floor plans, sections and door, window, lighting and ventilation schedules (1:100).', 'Projeto de regularização e ampliação: plantas, cortes e quadros de esquadrias, iluminação e ventilação (1:100).') },
       { type: 'pair', items: [

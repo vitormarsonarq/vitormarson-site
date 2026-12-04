@@ -100,7 +100,7 @@ export const ui = {
 };
 
 export const path = [
-  { years: '2021–26', en: ['Media Designer · Junior Marketing Designer', 'eduki', 'Berlin'], pt: ['Media Designer · Junior Marketing Designer', 'eduki', 'Berlim'] },
+  { years: '2021–26', en: ['Junior Marketing Designer → Media Designer', 'eduki', 'Berlin'], pt: ['Junior Marketing Designer → Media Designer', 'eduki', 'Berlim'] },
   { years: '2019–21', en: ['Freelance Graphic Designer', 'Kolsch & Co (formerly Thokomedia)', 'Remote'], pt: ['Designer gráfico freelancer', 'Kolsch & Co (antiga Thokomedia)', 'Remoto'] },
   { years: '2018–19', en: ['Urban Systems Manager → Director, Housing Programme', 'Municipality of Jacareí', 'Brazil'], pt: ['Gerente de Sistemas Urbanos → Diretor do Programa Habitacional', 'Prefeitura de Jacareí', 'Brasil'] },
   { years: '2017', en: ['Revit Instructor', 'QPLAN', 'Brazil'], pt: ['Instrutor de Revit', 'QPLAN', 'Brasil'] },

@@ -1,5 +1,6 @@
 // Gera o site em dist/ a partir de src/. Sem dependências: `node build.mjs`.
-import { mkdirSync, rmSync, cpSync, writeFileSync } from 'node:fs';
+import { mkdirSync, rmSync, cpSync, writeFileSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { site, ui, path as career, education, projects } from './src/content.mjs';
 
@@ -8,6 +9,7 @@ rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 cpSync('public', OUT, { recursive: true });
 cpSync('src/styles.css', join(OUT, 'styles.css'));
+const CSSV = createHash('md5').update(readFileSync('src/styles.css')).digest('hex').slice(0, 8);
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -47,7 +49,7 @@ function layout({ l, url, altUrl, title, desc, body, image }) {
 ${image ? `<meta property="og:image" content="${abs(image)}">` : ''}
 <link rel="icon" href="${r}logo/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${r}fonts/fonts.css">
-<link rel="stylesheet" href="${r}styles.css">
+<link rel="stylesheet" href="${r}styles.css?v=${CSSV}">
 </head>
 <body>
 <a class="skip" href="#main">${l === 'en' ? 'Skip to content' : 'Pular para o conteúdo'}</a>
@@ -215,7 +217,7 @@ function notFound() {
   const [a, b, c] = ui.en.notFound;
   const [pa, pb, pc] = ui.pt.notFound;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><title>404 — Vitor Marson Silva</title>
-<link rel="icon" href="/logo/mark.svg"><link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/styles.css"></head>
+<link rel="icon" href="/logo/mark.svg"><link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/styles.css?v=${CSSV}"></head>
 <body><main class="wrap block nf"><img class="logo" src="/logo/horizontal.svg" alt="Vitor Marson" width="218"><p class="label">404</p><h1 class="display">${a}</h1><p class="tx">${b} <a href="/">${c}</a></p><p class="tx" lang="pt-BR">${pa} ${pb} <a href="/pt/">${pc}</a></p></main></body></html>`;
 }
 

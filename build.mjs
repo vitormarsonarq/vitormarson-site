@@ -19,6 +19,8 @@ const projUrl = (p, l) => `${homeUrl(l)}${ui[l].workPath}/${p.slug[l]}/`;
 const CAT_PATH = { en: { arch: 'architecture', brand: 'design-branding' }, pt: { arch: 'arquitetura', brand: 'design-branding' } };
 const catUrl = (cat, l) => `${homeUrl(l)}${CAT_PATH[l][cat]}/`;
 const inCat = (cat) => projects.filter((p) => p.cat === cat);
+// capa: um caminho, ou um por idioma ({ en, pt }) quando a imagem tem texto
+const cov = (p, l) => (typeof p.cover === 'string' ? p.cover : p.cover[l]);
 const numOf = (p) => String(inCat(p.cat).indexOf(p) + 1).padStart(2, '0');
 
 const art = `<svg class="art" viewBox="0 0 480 288" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect fill="var(--mint)" width="480" height="288"/><polygon fill="var(--logo-green)" points="32,72 192,72 112,240"/><rect fill="var(--logo-slate)" x="208" y="96" width="48" height="144"/><polygon fill="var(--logo-ochre)" points="272,96 368,96 320,192"/><rect fill="var(--logo-slate)" x="384" y="16" width="48" height="224"/><rect fill="var(--ink)" x="16" y="245" width="448" height="3"/></svg>`;
@@ -79,7 +81,7 @@ ${body(r)}
 function card(p, l, r, feature = false) {
   const tag = p.cat === 'brand' ? 'Design & branding' : (l === 'en' ? 'Architecture' : 'Arquitetura');
   return `<a class="card${feature ? ' feature' : ''}" href="${r}${projUrl(p, l)}">
-      <div class="thumb${p.coverContain ? ' contain' : ''}${p.coverDark ? ' dark' : ''}"${p.coverBg ? ` style="background:${p.coverBg}"` : ''}>${img(r, p.cover, p.coverAlt[l])}<span class="cat cat-${p.cat}">${tag}</span></div>
+      <div class="thumb${p.coverContain ? ' contain' : ''}${p.coverDark ? ' dark' : ''}"${p.coverBg ? ` style="background:${p.coverBg}"` : ''}>${img(r, cov(p, l), p.coverAlt[l])}<span class="cat cat-${p.cat}">${tag}</span></div>
       <div class="card-text"><span class="num">${numOf(p)}</span><div>
         <h3>${esc(p.title[l])}</h3><p class="kind">${esc(p.kind[l])}</p><p class="sum">${esc(p.summary[l])}</p></div></div>
     </a>`;
@@ -100,7 +102,7 @@ function catPage(cat, l) {
   </div>${cat === 'brand' ? `\n  <div class="note pf-note"><p class="label">${esc(P.eduki[0])}</p><p class="tx">${esc(P.eduki[1])}</p></div>` : ''}
 </section>
 <a class="next wrap" href="${r}${catUrl(other, l)}"><span class="label">${esc(P.otherLabel)}</span><span class="h3">${esc(O.title)} →</span></a>`;
-  return layout({ l, url: catUrl(cat, l), altUrl: catUrl(cat, T.other), title: `${S.title} — Vitor Marson Silva`, desc: S.text, body, image: inCat(cat)[0].cover });
+  return layout({ l, url: catUrl(cat, l), altUrl: catUrl(cat, T.other), title: `${S.title} — Vitor Marson Silva`, desc: S.text, body, image: cov(inCat(cat)[0], l) });
 }
 
 const img = (r, src, alt, cls = '') => `<img class="${cls}" src="${r}${src}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
@@ -202,14 +204,14 @@ function projectPage(p, i, l) {
       ${p.intro[l].map((x) => `<p class="tx">${esc(x)}</p>`).join('\n      ')}`}
       <div class="tags">${p.tags[l].map((s) => `<span class="tag">${esc(s)}</span>`).join('')}</div>
     </div>
-    <div class="pimg${p.coverContain ? ' contain' : ''}${p.coverDark ? ' dark' : ''}"${p.coverBg ? ` style="background:${p.coverBg}"` : ''}><img src="${r}${p.cover}" alt="${esc(p.coverAlt[l])}"><div class="diag"></div></div>
+    <div class="pimg${p.coverContain ? ' contain' : ''}${p.coverDark ? ' dark' : ''}"${p.coverBg ? ` style="background:${p.coverBg}"` : ''}><img src="${r}${cov(p, l)}" alt="${esc(p.coverAlt[l])}"><div class="diag"></div></div>
   </section>
   <div class="pbody wrap">
     ${(() => { let n = 0; return p.blocks.map((b) => block(b.type === 'step' ? { ...b, n: ++n } : b, l, r)).join('\n    '); })()}
   </div>
   <a class="next wrap" href="${r}${projUrl(next, l)}"><span class="label">${esc(T.next)}</span><span class="h3">${esc(next.title[l])} →</span></a>
 </article>`;
-  return layout({ l, url: projUrl(p, l), altUrl: projUrl(p, T.other), title: `${p.title[l]} — Vitor Marson Silva`, desc: p.summary[l], body, image: p.cover });
+  return layout({ l, url: projUrl(p, l), altUrl: projUrl(p, T.other), title: `${p.title[l]} — Vitor Marson Silva`, desc: p.summary[l], body, image: cov(p, l) });
 }
 
 function notFound() {

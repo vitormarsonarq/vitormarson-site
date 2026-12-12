@@ -486,6 +486,36 @@ export const projects = [
     ],
   },
   {
+    // id diferente do PDF privado ('riocomprido' em Carreira/Modelos/portfolio-site/extra.mjs)
+    id: 'riocomprido-site', cat: 'arch',
+    slug: t('rio-comprido-land-regularisation', 'regularizacao-fundiaria-rio-comprido'),
+    title: t('Rio Comprido land regularisation', 'Regularização fundiária do Rio Comprido'),
+    kind: t('Public management · Jacareí', 'Gestão pública · Jacareí'),
+    cover: { en: 'img/rio-comprido-en.png', pt: 'img/rio-comprido-pt.png' }, coverContain: true, coverBg: '#D5E8D3',
+    coverAlt: t('Three figures: more than 1,000 families registered, more than 700 people at the plan presentation, 662,518 m² of land later registered', 'Três números: mais de 1.000 famílias cadastradas, mais de 700 pessoas na apresentação do plano, 662.518 m² de área registrada depois'),
+    summary: t('Leading the land regularisation of an informal neighbourhood, with more than 1,000 families registered in the neighbourhood itself.', 'Liderar a regularização fundiária de um bairro informal, com mais de 1.000 famílias cadastradas no próprio bairro.'),
+    facts: {
+      client: t('Municipality of Jacareí', 'Prefeitura de Jacareí'),
+      location: t('Jacareí, São Paulo, Brazil', 'Jacareí, SP'),
+      year: t('2019', '2019'),
+      area: t('662,518 m²', '662.518 m²'),
+      type: t('Land regularisation · mixed use, mostly social-interest housing', 'Regularização fundiária · uso misto, com maioria de interesse social'),
+      role: t('Led the regularisation process during 2019', 'Liderança do processo de regularização durante 2019'),
+      team: t('Planning Department, Pró-Lar housing foundation, Social Services and a residents’ committee', 'Secretaria de Planejamento, Fundação Pró-Lar, Assistência Social e comissão de moradores'),
+      status: t('Continued by the city, with property titles being handed over', 'Continuado pela Prefeitura, com entrega de títulos aos moradores'),
+    },
+    intro: t(
+      ['Rio Comprido is an informal neighbourhood, occupied since the late 1970s. In 2019 I led its land regularisation at the city government, with more than 1,000 families registered.'],
+      ['O Rio Comprido é um bairro informal, ocupado desde o fim dos anos 1970. Em 2019, liderei a regularização fundiária na Prefeitura, com mais de 1.000 famílias cadastradas.']),
+    tags: t(['Land regularisation', 'Public sector', 'Community engagement', 'Team leadership'], ['Regularização fundiária', 'Gestão pública', 'Participação social', 'Liderança de equipe']),
+    blocks: [
+      { type: 'step', key: 'brief', title: t('Homes without papers.', 'Casas sem documento.'), body: t(['Rio Comprido is an informal neighbourhood, occupied since the late 1970s. Without regularisation, families could not register the homes they live in. A federal law from 2017 (Law 13.465) opened the way to regularise areas like this one, with mixed uses and mostly social-interest housing.'], ['O Rio Comprido é um bairro informal, ocupado desde o fim dos anos 1970. Sem a regularização, as famílias não podiam registrar a casa onde moram. Uma lei federal de 2017 (Lei 13.465) abriu caminho para regularizar áreas como esta, de uso misto e com maioria de interesse social.']) },
+      { type: 'step', key: 'concept', title: t('Bring the service to the residents.', 'Levar o atendimento até os moradores.'), body: t(['City staff surveyed the neighbourhood, and I used the result to divide the registration campaign by blocks. The regularisation plan was presented in an open meeting with more than 700 people, and residents elected a committee to represent them.'], ['Os funcionários da Prefeitura fizeram o levantamento do bairro, e usei o resultado para dividir a ação de cadastramento por quarteirões. O plano de regularização foi apresentado em uma reunião aberta, com mais de 700 pessoas, e os moradores elegeram uma comissão para representá-los.']) },
+      { type: 'step', key: 'project', title: t('Registration in the neighbourhood.', 'Cadastro no próprio bairro.'), body: t(['Families were registered at Associação Fênix, inside the neighbourhood, with afternoon and evening sessions. Anyone who missed the campaign could still register in person at the city hall.'], ['As famílias foram cadastradas na Associação Fênix, dentro do bairro, com atendimento à tarde e à noite. Quem não participou da ação ainda podia fazer o cadastro pessoalmente na Prefeitura.']) },
+      { type: 'step', key: 'result', title: t('More than 1,000 families registered.', 'Mais de 1.000 famílias cadastradas.'), body: t(['The registration supported the next stages. After my time there, the city registered the urban demarcation of 662,518 m² and began handing over property titles to residents.', 'Area, meeting and later stages: news from the Municipality of Jacareí.'], ['O cadastro serviu de base para as etapas seguintes. Após a minha saída, a Prefeitura registrou a demarcação urbanística de 662.518 m² e começou a entregar os títulos aos moradores.', 'Área, reunião e etapas seguintes: notícias da Prefeitura de Jacareí.']) },
+    ],
+  },
+  {
     id: 'biolaedchen', cat: 'brand',
     slug: t('mein-bioladchen', 'mein-bioladchen'),
     title: t('Mein Biolädchen', 'Mein Biolädchen'),

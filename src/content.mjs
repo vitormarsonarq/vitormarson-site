@@ -470,7 +470,7 @@ export const projects = [
     facts: {
       client: t('Capua, electronic components', 'Capua, componentes eletrônicos'),
       location: t('Jacareí, São Paulo, Brazil', 'Jacareí, SP'),
-      year: t('2017–2026 (on hold for more than six years, by the company’s decision)', '2017–2026 (parado por mais de seis anos, por decisão da empresa)'),
+      year: t('2018–2026 (on hold for six years, by the company’s decision)', '2018–2026 (parado por seis anos, por decisão da empresa)'),
       area: t('4,000 m²', '4.000 m²'),
       type: t('Industrial · regularisation of an existing plant', 'Industrial · regularização de fábrica existente'),
       role: t('Neighbourhood Impact Study (EIV, Estudo de Impacto de Vizinhança); design and adaptation of every area to the health-surveillance rules', 'Estudo de Impacto de Vizinhança (EIV); desenho e adaptação de todos os ambientes às regras da vigilância sanitária'),
@@ -492,7 +492,7 @@ export const projects = [
       { type: 'pair', items: [
         { src: 'img/drawing-A11.jpg', contain: true, alt: t('Technical sheet: elevations and tables', 'Prancha técnica: fachadas e quadros') },
         { src: 'img/drawing-A9.jpg', contain: true, alt: t('Technical sheet: plans and tables', 'Prancha técnica: plantas e quadros') } ] },
-      { type: 'step', key: 'result', title: t('Approved and built.', 'Aprovado e executado.'), body: t(['The impact study and the adapted drawings covered administration, operation and staff areas. The company then decided to put the project on hold for more than six years; when it resumed, it was approved and carried out, so the company could keep operating on its existing site within the health-surveillance requirements.'], ['O EIV e o projeto adaptado cobriram administração, operação e áreas dos funcionários. A empresa decidiu então parar o projeto por mais de seis anos; quando foi retomado, ele foi aprovado e executado, e a empresa pôde continuar funcionando no próprio local, dentro das exigências da vigilância sanitária.']) },
+      { type: 'step', key: 'result', title: t('Approved and built.', 'Aprovado e executado.'), body: t(['The impact study and the adapted drawings covered administration, operation and staff areas. The company then decided to put the project on hold for six years; when it resumed, it was approved and carried out, so the company could keep operating on its existing site within the health-surveillance requirements.'], ['O EIV e o projeto adaptado cobriram administração, operação e áreas dos funcionários. A empresa decidiu então parar o projeto por seis anos; quando foi retomado, ele foi aprovado e executado, e a empresa pôde continuar funcionando no próprio local, dentro das exigências da vigilância sanitária.']) },
     ],
   },
   {

@@ -107,6 +107,9 @@ function catPage(cat, l) {
 
 const img = (r, src, alt, cls = '') => `<img class="${cls}" src="${r}${src}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
 
+// projetos em destaque na página inicial (ids de content.mjs); o primeiro aparece grande
+const FEATURED = ['horiba', 'cplus', 'baronesa'];
+
 function home(l) {
   const T = ui[l];
   const body = (r) => `
@@ -115,17 +118,25 @@ function home(l) {
     <p class="label">${esc(T.hero.label)}</p>
     <h1 class="display">${esc(T.hero.title)}</h1>
     <p class="lede">${esc(T.hero.lede)}</p>
+    <p class="cap place">${esc(T.hero.place)}</p>
     <p class="ctas"><a class="btn" href="${r}${catUrl('arch', l)}">${esc(T.pf.arch.title)} →</a> <a class="btn" href="${r}${catUrl('brand', l)}">${esc(T.pf.brand.title)} →</a></p>
   </div>
   <figure class="hero-photo"><div class="hero-art"><img src="${r}img/community-presentation.jpg" alt="${esc(T.hero.photoAlt)}" width="1494" height="960"><div class="diag"></div></div><figcaption class="cap">${esc(T.hero.photoCap)}</figcaption></figure>
+</section>
+
+<section id="work" class="wrap block featured">
+  <p class="label">${esc(T.workLabel)}</p>
+  <h2 class="h2">${esc(T.featTitle)}</h2>
+  <div class="grid">
+    ${FEATURED.map((id, i) => card(projects.find((p) => p.id === id), l, r, i === 0)).join('\n    ')}
+  </div>
 </section>
 
 <section class="wrap figs" aria-label="${l === 'en' ? 'In numbers' : 'Em números'}">
   ${T.figs.map(([n, s], i) => `<div${i === 0 ? ' class="o"' : ''}><b>${esc(n)}</b><span>${esc(s)}</span></div>`).join('')}
 </section>
 
-<section id="work" class="wrap block">
-  <p class="label">${esc(T.workLabel)}</p>
+<section class="wrap block">
   <h2 class="h2">${esc(T.workTitle)}</h2>
   <div class="switch doors">
     ${['arch', 'brand'].map((c, k) => { const S = c === 'arch' ? T.pf.arch : T.pf.brand; return `<a href="${r}${catUrl(c, l)}" class="sw sw-${c}"><span class="label">${k ? 'B' : 'A'}</span><b>${esc(S.title)} →</b><small>${esc(S.text)}</small><small class="count">${inCat(c).length} ${l === 'en' ? 'projects' : 'projetos'}</small></a>`; }).join('\n    ')}
@@ -167,7 +178,7 @@ function home(l) {
     <img class="logo" src="${r}logo/stacked.svg" alt="" width="220">
   </div>
 </section>`;
-  return layout({ l, url: homeUrl(l), altUrl: homeUrl(T.other), title: T.metaTitle, desc: T.metaDesc, body, image: 'img/horiba/horiba01-5prop.jpg' });
+  return layout({ l, url: homeUrl(l), altUrl: homeUrl(T.other), title: T.metaTitle, desc: T.metaDesc, body, image: 'img/horiba/horiba-final-01.jpg' });
 }
 
 const FACTS = { client: ['Client', 'Cliente'], location: ['Location', 'Local'], year: ['Year', 'Ano'], area: ['Area', 'Área'], type: ['Type', 'Tipo'], role: ['My role', 'Meu papel'], team: ['Team', 'Equipe'], status: ['Status', 'Situação'] };

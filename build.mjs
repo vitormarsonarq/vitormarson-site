@@ -107,8 +107,8 @@ function catPage(cat, l) {
 
 const img = (r, src, alt, cls = '') => `<img class="${cls}" src="${r}${src}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
 
-// projetos em destaque na página inicial (ids de content.mjs); o primeiro aparece grande
-const FEATURED = ['horiba', 'cplus', 'baronesa'];
+// projetos em destaque na página inicial (ids de content.mjs)
+const FEATURED = ['forme', 'cplus', 'baronesa'];
 
 function home(l) {
   const T = ui[l];
@@ -121,14 +121,14 @@ function home(l) {
     <p class="cap place">${esc(T.hero.place)}</p>
     <p class="ctas"><a class="btn" href="${r}${catUrl('arch', l)}">${esc(T.pf.arch.title)} →</a> <a class="btn" href="${r}${catUrl('brand', l)}">${esc(T.pf.brand.title)} →</a></p>
   </div>
-  <figure class="hero-photo"><div class="hero-art"><img src="${r}img/community-presentation.jpg" alt="${esc(T.hero.photoAlt)}" width="1494" height="960"><div class="diag"></div></div><figcaption class="cap">${esc(T.hero.photoCap)}</figcaption></figure>
+  <figure class="hero-photo"><div class="hero-art"><a href="${r}${projUrl(projects.find((p) => p.id === 'horiba'), l)}"><img src="${r}img/horiba/horiba-capa.jpg" alt="${esc(T.hero.coverAlt)}" width="1684" height="1263"></a><div class="diag"></div></div><figcaption class="cap">${esc(T.hero.coverCap)}</figcaption></figure>
 </section>
 
 <section id="work" class="wrap block featured">
   <p class="label">${esc(T.workLabel)}</p>
   <h2 class="h2">${esc(T.featTitle)}</h2>
   <div class="grid">
-    ${FEATURED.map((id, i) => card(projects.find((p) => p.id === id), l, r, i === 0)).join('\n    ')}
+    ${FEATURED.map((id) => card(projects.find((p) => p.id === id), l, r)).join('\n    ')}
   </div>
 </section>
 
@@ -147,6 +147,7 @@ function home(l) {
   <div>
     <p class="label">${esc(T.aboutLabel)}</p>
     <h2 class="h2">${esc(T.aboutTitle)}</h2>
+    <figure class="about-photo"><img src="${r}img/community-presentation.jpg" alt="${esc(T.hero.photoAlt)}" width="1494" height="960" loading="lazy" decoding="async"><figcaption class="cap">${esc(T.hero.photoCap)}</figcaption></figure>
     ${T.about.map((p) => `<p class="tx">${esc(p)}</p>`).join('\n    ')}
     <p class="label sub">${esc(T.skillsLabel)}</p>
     <div class="tags">${T.skills.map((s) => `<span class="tag">${esc(s)}</span>`).join('')}</div>

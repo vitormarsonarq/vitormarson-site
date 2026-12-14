@@ -135,7 +135,7 @@ dl.meta.wide{margin-top:28px}
 /* responsive */
 @media (max-width:900px){
   .hero,.about,.popen{grid-template-columns:1fr}
-  .hero-art{order:-1;aspect-ratio:5/3}
+  .hero-art{order:-1}
   .figs{grid-template-columns:repeat(2,1fr)}
   .pimg{min-height:0;aspect-ratio:4/3}
   .popen .pimg{order:-1}
@@ -223,7 +223,18 @@ dl.meta.wide{margin-top:28px}
 .featured .cat{display:none}
 .featured .num{display:none}
 .featured .card-text{grid-template-columns:1fr}
-.featured .card.feature .thumb{aspect-ratio:16/9}
 .thumb.dark.contain,.pimg.dark.contain{background:#1B1D20;border-color:#1B1D20}
 .thumb.dark.contain img,.pimg.dark.contain img{padding:0}
 .pair.dark .frame.contain{background:#1B1D20;border-color:#1B1D20;padding:0}
+/* home: capa com projeto inteiro (sem corte) e foto no Sobre */
+.hero-art{aspect-ratio:4/3}
+.featured .grid{grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.2vw,28px)}
+.featured .thumb{aspect-ratio:1952/1248}
+.featured .card h3{font-size:21px}
+@media (max-width:640px){.featured .grid{grid-template-columns:1fr}}
+.about-photo{margin:0 0 28px}
+.about-photo img{width:100%;height:auto}
+/* cantos arredondados em todas as imagens (logos da marca ficam de fora) */
+:root{--img-radius:14px}
+.hero-art,.thumb,.pimg,.frame,.about-photo img{border-radius:var(--img-radius)}
+.hero-art,.thumb,.pimg,.frame{overflow:hidden;isolation:isolate}

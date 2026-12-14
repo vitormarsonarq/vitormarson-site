@@ -16,6 +16,8 @@ export const ui = {
     metaTitle: 'Vitor Marson Silva — Architecture & Design',
     metaDesc: 'Spatial designer with a degree in architecture, based in Berlin. Trade-fair stands, retail spaces and brand environments, from first sketch to construction drawings.',
     hero: {
+      coverAlt: 'Horiba Scientific trade-fair stand: a straight blue portal framing the logo',
+      coverCap: 'Horiba Scientific, trade-fair stand, 2017. Concept, 3D and render.',
       photoAlt: 'Vitor Marson presenting the linear park plans to residents around a table',
       photoCap: 'Presenting the park plans to the community, Jacareí. Today the Parque do Cassununga.',
       label: 'Architecture & Design · Berlin',
@@ -80,6 +82,8 @@ export const ui = {
     metaTitle: 'Vitor Marson Silva — Arquitetura & Design',
     metaDesc: 'Designer de espaços, arquiteto de formação, em Berlim. Estandes de feira, lojas e ambientes de marca, do primeiro croqui ao projeto executivo.',
     hero: {
+      coverAlt: 'Estande de feira da Horiba Scientific: portal azul reto emoldurando o logo',
+      coverCap: 'Horiba Scientific, estande de feira, 2017. Conceito, 3D e render.',
       photoAlt: 'Vitor Marson apresentando as pranchas do parque linear aos moradores, em volta de uma mesa',
       photoCap: 'Apresentando as pranchas do parque à comunidade, Jacareí. Hoje, o Parque do Cassununga.',
       label: 'Arquitetura & Design · Berlim',
@@ -261,7 +265,7 @@ export const projects = [
     slug: t('new-work-guide', 'new-work-guide'),
     title: t('New Work Guide', 'New Work Guide'),
     kind: t('Logo · E-book · Social media · 2021', 'Logo · E-book · Redes sociais · 2021'),
-    cover: 'img/kolsch/nwg-cover.jpg',
+    cover: 'img/kolsch/nwg-cover.jpg', coverContain: true,
     coverAlt: t('New Work Guide book cover: large type on an ochre bookmark ribbon', 'Capa do livro New Work Guide: tipografia grande sobre uma fita de marcador ocre'),
     summary: t('An in-house book with its own identity: a bookmark ribbon that guides the reader through 150+ tips.', 'Um livro interno com identidade própria: uma fita de marcador que guia o leitor por mais de 150 dicas.'),
     meta: [
@@ -559,7 +563,7 @@ export const projects = [
     slug: t('mein-bioladchen', 'mein-bioladchen'),
     title: t('Mein Biolädchen', 'Mein Biolädchen'),
     kind: t('Print · Social media · Billboard · 2020', 'Impressos · Redes sociais · Outdoor · 2020'),
-    cover: 'img/graphic/bio-social.jpg',
+    cover: 'img/graphic/bio-social.jpg', coverContain: true,
     coverAlt: t('Social media post: a loaf of bread on pink with a green discount badge', 'Post para redes sociais: um pão sobre fundo rosa com selo verde de desconto'),
     summary: t('Weekly offers for an organic shop in Germany, as A4 flyers and social posts.', 'Ofertas semanais para uma loja de orgânicos na Alemanha, em flyers A4 e posts para redes sociais.'),
     meta: [

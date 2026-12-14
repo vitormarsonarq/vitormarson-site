@@ -182,11 +182,11 @@ function home(l) {
 }
 
 const FACTS = { client: ['Client', 'Cliente'], location: ['Location', 'Local'], year: ['Year', 'Ano'], area: ['Area', 'Área'], type: ['Type', 'Tipo'], role: ['My role', 'Meu papel'], team: ['Team', 'Equipe'], status: ['Status', 'Situação'] };
-const STEPS = { brief: ['Brief', 'Briefing'], concept: ['Concept', 'Conceito'], project: ['Project', 'Projeto'], result: ['Result', 'Resultado'] };
+const STEPS = { brief: ['Brief', 'Briefing'], concept: ['Concept', 'Conceito'], project: ['Project', 'Projeto'], result: ['Result', 'Resultado'], ai: ['AI workflow', 'Processo com IA'] };
 const li = (l) => (l === 'en' ? 0 : 1);
 
 function block(b, l, r) {
-  const fig = (it, cls = '') => `<figure class="${cls}"><div class="frame${it.contain ? ' contain' : ''}"${it.bg ? ` style="background:${it.bg};border-color:${it.bg}"` : ''}>${img(r, it.src, it.alt[l])}</div>${it.cap ? `<figcaption class="cap">${esc(it.cap[l])}</figcaption>` : ''}</figure>`;
+  const fig = (it, cls = '') => `<figure class="${cls}"><div class="frame${it.contain ? ' contain' : ''}"${it.bg ? ` style="background:${it.bg};border-color:${it.bg}"` : ''}>${img(r, typeof it.src === 'string' ? it.src : it.src[l], it.alt[l])}</div>${it.cap ? `<figcaption class="cap">${esc(it.cap[l])}</figcaption>` : ''}</figure>`;
   switch (b.type) {
     case 'text': return `<div class="pblock text"><p class="label">${esc(b.label[l])}</p><h2 class="h3">${esc(b.title[l])}</h2>${b.body[l].map((p) => `<p class="tx">${esc(p)}</p>`).join('')}</div>`;
     case 'img': return fig(b, 'pblock');

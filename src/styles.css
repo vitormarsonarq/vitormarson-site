@@ -35,6 +35,7 @@ a:hover{color:var(--logo-green)}
 .brand img{height:50px;width:auto;margin-left:-14px}
 nav{display:flex;gap:clamp(14px,2.5vw,32px);align-items:center;font-size:15px}
 nav a{text-decoration:none}
+nav .langs{display:flex;gap:6px}
 nav .lang{border:1px solid var(--line);padding:2px 9px;border-radius:2px;font-size:13px;letter-spacing:.1em}
 
 /* buttons */
@@ -238,3 +239,4 @@ dl.meta.wide{margin-top:28px}
 :root{--img-radius:14px}
 .hero-art,.thumb,.pimg,.frame,.about-photo img{border-radius:var(--img-radius)}
 .hero-art,.thumb,.pimg,.frame{overflow:hidden;isolation:isolate}
+.foot .ai-note{flex-basis:100%;font-size:12px}

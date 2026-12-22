@@ -2,7 +2,7 @@
 import { mkdirSync, rmSync, cpSync, writeFileSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
-import { site, ui, path as career, education, projects } from './src/content.mjs';
+import { site, ui, path as career, education, projects, LANGS, LANG_NAMES, B, missing } from './src/i18n/index.mjs';
 
 const OUT = 'dist';
 rmSync(OUT, { recursive: true, force: true });
@@ -14,22 +14,21 @@ const CSSV = createHash('md5').update(readFileSync('src/styles.css')).digest('he
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // URL (sem barra inicial) de cada página, por idioma
-const homeUrl = (l) => (l === 'en' ? '' : 'pt/');
+const homeUrl = (l) => (l === 'en' ? '' : `${l}/`);
 const projUrl = (p, l) => `${homeUrl(l)}${ui[l].workPath}/${p.slug[l]}/`;
-const CAT_PATH = { en: { arch: 'architecture', brand: 'design-branding' }, pt: { arch: 'arquitetura', brand: 'design-branding' } };
+const CAT_PATH = { en: { arch: 'architecture', brand: 'design-branding' }, pt: { arch: 'arquitetura', brand: 'design-branding' }, es: { arch: 'arquitectura', brand: 'diseno-branding' }, de: { arch: 'architektur', brand: 'design-branding' } };
 const catUrl = (cat, l) => `${homeUrl(l)}${CAT_PATH[l][cat]}/`;
 const inCat = (cat) => projects.filter((p) => p.cat === cat);
 // capa: um caminho, ou um por idioma ({ en, pt }) quando a imagem tem texto
-const cov = (p, l) => (typeof p.cover === 'string' ? p.cover : p.cover[l]);
+const cov = (p, l) => (typeof p.cover === 'string' ? p.cover : p.cover[l] ?? p.cover.en);
 const numOf = (p) => String(inCat(p.cat).indexOf(p) + 1).padStart(2, '0');
 
 const art = `<svg class="art" viewBox="0 0 480 288" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect fill="var(--mint)" width="480" height="288"/><polygon fill="var(--logo-green)" points="32,72 192,72 112,240"/><rect fill="var(--logo-slate)" x="208" y="96" width="48" height="144"/><polygon fill="var(--logo-ochre)" points="272,96 368,96 320,192"/><rect fill="var(--logo-slate)" x="384" y="16" width="48" height="224"/><rect fill="var(--ink)" x="16" y="245" width="448" height="3"/></svg>`;
 
-function layout({ l, url, altUrl, title, desc, body, image }) {
+function layout({ l, url, alt, title, desc, body, image }) {
   const T = ui[l];
   const depth = url.split('/').filter(Boolean).length;
   const r = '../'.repeat(depth) || './';
-  const o = T.other;
   const abs = (u) => `${site.domain}/${u}`;
   return `<!doctype html>
 <html lang="${T.lang}">
@@ -41,9 +40,7 @@ function layout({ l, url, altUrl, title, desc, body, image }) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${abs(url)}">
-<link rel="alternate" hreflang="${T.lang}" href="${abs(url)}">
-<link rel="alternate" hreflang="${ui[o].lang}" href="${abs(altUrl)}">
-<link rel="alternate" hreflang="x-default" href="${abs(l === 'en' ? url : altUrl)}">
+${alt ? LANGS.map((x) => `<link rel="alternate" hreflang="${ui[x].lang}" href="${abs(alt(x))}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${abs(alt('en'))}">` : ''}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:type" content="website">
@@ -54,15 +51,15 @@ ${image ? `<meta property="og:image" content="${abs(image)}">` : ''}
 <link rel="stylesheet" href="${r}styles.css?v=${CSSV}">
 </head>
 <body>
-<a class="skip" href="#main">${l === 'en' ? 'Skip to content' : 'Pular para o conteúdo'}</a>
+<a class="skip" href="#main">${B[l].skip}</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="${r}${homeUrl(l)}"><img src="${r}logo/horizontal.svg" alt="Vitor Marson — ${esc(T.footer)}" width="218" height="64"></a>
-  <nav aria-label="${l === 'en' ? 'Main' : 'Principal'}">
+  <nav aria-label="${B[l].mainNav}">
     <a href="${r}${catUrl('arch', l)}">${T.nav.arch}</a>
     <a href="${r}${catUrl('brand', l)}">${T.nav.brand}</a>
     <a href="${r}${homeUrl(l)}#about">${T.nav.about}</a>
     <a href="${r}${homeUrl(l)}#contact">${T.nav.contact}</a>
-    <a class="lang" href="${r}${altUrl}" hreflang="${ui[o].lang}" lang="${ui[o].lang}" title="${T.otherName}">${T.otherLabel}</a>
+    <span class="langs" role="group" aria-label="${B[l].langNav}">${LANGS.filter((x) => x !== l).map((x) => `<a class="lang" href="${r}${alt ? alt(x) : homeUrl(x)}" hreflang="${ui[x].lang}" lang="${ui[x].lang}" title="${LANG_NAMES[x][1]}">${LANG_NAMES[x][0]}</a>`).join('')}</span>
   </nav>
 </div></header>
 <main id="main">
@@ -72,14 +69,15 @@ ${body(r)}
   <span class="wordmark">vitor marson</span>
   <span>${esc(T.footer)} · Berlin</span>
   <span><a href="mailto:${site.email}">${site.email}</a> · <a href="${site.linkedin}" rel="me">LinkedIn</a></span>
-  <span class="legal"><a href="${r}impressum/">Impressum</a> · <a href="${r}datenschutz/">${l === 'en' ? 'Privacy' : 'Privacidade'}</a></span>
+  <span class="legal"><a href="${r}impressum/">Impressum</a> · <a href="${r}datenschutz/">${B[l].privacy}</a></span>${B[l].aiNote ? `
+  <span class="ai-note">${B[l].aiNote}</span>` : ''}
 </div></footer>
 </body>
 </html>`;
 }
 
 function card(p, l, r, feature = false) {
-  const tag = p.cat === 'brand' ? 'Design & branding' : (l === 'en' ? 'Architecture' : 'Arquitetura');
+  const tag = p.cat === 'brand' ? 'Design & branding' : B[l].archTag;
   return `<a class="card${feature ? ' feature' : ''}" href="${r}${projUrl(p, l)}">
       <div class="thumb${p.coverContain ? ' contain' : ''}${p.coverDark ? ' dark' : ''}"${p.coverBg ? ` style="background:${p.coverBg}"` : ''}>${img(r, cov(p, l), p.coverAlt[l])}<span class="cat cat-${p.cat}">${tag}</span></div>
       <div class="card-text"><span class="num">${numOf(p)}</span><div>
@@ -102,7 +100,7 @@ function catPage(cat, l) {
   </div>${cat === 'brand' ? `\n  <div class="note pf-note"><p class="label">${esc(P.eduki[0])}</p><p class="tx">${esc(P.eduki[1])}</p></div>` : ''}
 </section>
 <a class="next wrap" href="${r}${catUrl(other, l)}"><span class="label">${esc(P.otherLabel)}</span><span class="h3">${esc(O.title)} →</span></a>`;
-  return layout({ l, url: catUrl(cat, l), altUrl: catUrl(cat, T.other), title: `${S.title} — Vitor Marson Silva`, desc: S.text, body, image: cov(inCat(cat)[0], l) });
+  return layout({ l, url: catUrl(cat, l), alt: (x) => catUrl(cat, x), title: `${S.title} — Vitor Marson Silva`, desc: S.text, body, image: cov(inCat(cat)[0], l) });
 }
 
 const img = (r, src, alt, cls = '') => `<img class="${cls}" src="${r}${src}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
@@ -132,14 +130,14 @@ function home(l) {
   </div>
 </section>
 
-<section class="wrap figs" aria-label="${l === 'en' ? 'In numbers' : 'Em números'}">
+<section class="wrap figs" aria-label="${B[l].inNumbers}">
   ${T.figs.map(([n, s], i) => `<div${i === 0 ? ' class="o"' : ''}><b>${esc(n)}</b><span>${esc(s)}</span></div>`).join('')}
 </section>
 
 <section class="wrap block">
   <h2 class="h2">${esc(T.workTitle)}</h2>
   <div class="switch doors">
-    ${['arch', 'brand'].map((c, k) => { const S = c === 'arch' ? T.pf.arch : T.pf.brand; return `<a href="${r}${catUrl(c, l)}" class="sw sw-${c}"><span class="label">${k ? 'B' : 'A'}</span><b>${esc(S.title)} →</b><small>${esc(S.text)}</small><small class="count">${inCat(c).length} ${l === 'en' ? 'projects' : 'projetos'}</small></a>`; }).join('\n    ')}
+    ${['arch', 'brand'].map((c, k) => { const S = c === 'arch' ? T.pf.arch : T.pf.brand; return `<a href="${r}${catUrl(c, l)}" class="sw sw-${c}"><span class="label">${k ? 'B' : 'A'}</span><b>${esc(S.title)} →</b><small>${esc(S.text)}</small><small class="count">${inCat(c).length} ${B[l].projects}</small></a>`; }).join('\n    ')}
   </div>
 </section>
 
@@ -179,12 +177,9 @@ function home(l) {
     <img class="logo" src="${r}logo/stacked.svg" alt="" width="220">
   </div>
 </section>`;
-  return layout({ l, url: homeUrl(l), altUrl: homeUrl(T.other), title: T.metaTitle, desc: T.metaDesc, body, image: 'img/horiba/horiba-final-01.jpg' });
+  return layout({ l, url: homeUrl(l), alt: homeUrl, title: T.metaTitle, desc: T.metaDesc, body, image: 'img/horiba/horiba-final-01.jpg' });
 }
 
-const FACTS = { client: ['Client', 'Cliente'], location: ['Location', 'Local'], year: ['Year', 'Ano'], area: ['Area', 'Área'], type: ['Type', 'Tipo'], role: ['My role', 'Meu papel'], team: ['Team', 'Equipe'], status: ['Status', 'Situação'] };
-const STEPS = { brief: ['Brief', 'Briefing'], concept: ['Concept', 'Conceito'], project: ['Project', 'Projeto'], result: ['Result', 'Resultado'], ai: ['AI workflow', 'Processo com IA'] };
-const li = (l) => (l === 'en' ? 0 : 1);
 
 function block(b, l, r) {
   const fig = (it, cls = '') => `<figure class="${cls}"><div class="frame${it.contain ? ' contain' : ''}"${it.bg ? ` style="background:${it.bg};border-color:${it.bg}"` : ''}>${img(r, typeof it.src === 'string' ? it.src : it.src[l], it.alt[l])}</div>${it.cap ? `<figcaption class="cap">${esc(it.cap[l])}</figcaption>` : ''}</figure>`;
@@ -193,7 +188,7 @@ function block(b, l, r) {
     case 'img': return fig(b, 'pblock');
     case 'pair': return `<div class="pblock pair${b.dark ? ' dark' : ''}${b.tall ? ' tall' : ''}">${b.items.map((it) => fig(it)).join('')}</div>`;
     case 'quote': return `<blockquote class="pblock quote"><b>${esc(b.who[l])}</b>“${esc(b.text[l])}”</blockquote>`;
-    case 'step': return `<section class="pblock step"><div class="step-head"><span class="num">${String(b.n).padStart(2, '0')}</span><p class="label">${STEPS[b.key][li(l)]}</p></div><div class="step-body"><h2 class="h3">${esc(b.title[l])}</h2>${b.body[l].map((x) => `<p class="tx">${esc(x)}</p>`).join('')}</div></section>`;
+    case 'step': return `<section class="pblock step"><div class="step-head"><span class="num">${String(b.n).padStart(2, '0')}</span><p class="label">${B[l].steps[b.key]}</p></div><div class="step-body"><h2 class="h3">${esc(b.title[l])}</h2>${b.body[l].map((x) => `<p class="tx">${esc(x)}</p>`).join('')}</div></section>`;
     case 'note': return `<div class="pblock note"><p class="label">${esc(b.label[l])}</p><p class="tx">${esc(b.text[l])}</p></div>`;
   }
   throw new Error(`bloco desconhecido: ${b.type}`);
@@ -211,7 +206,7 @@ function projectPage(p, i, l) {
       <span class="num">${numOf(p)}</span>
       <p class="label">${esc(p.kind[l])}</p>
       <h1 class="display">${esc(p.title[l])}</h1>
-      ${p.facts ? `<p class="label sub">${l === 'en' ? 'Fact sheet' : 'Ficha técnica'}</p><dl class="meta facts">${Object.keys(FACTS).filter((k) => p.facts[k]).map((k) => `<dt>${FACTS[k][li(l)]}</dt><dd>${esc(p.facts[k][l])}</dd>`).join('')}</dl>
+      ${p.facts ? `<p class="label sub">${B[l].factSheet}</p><dl class="meta facts">${Object.keys(B.en.facts).filter((k) => p.facts[k]).map((k) => `<dt>${B[l].facts[k]}</dt><dd>${esc(p.facts[k][l])}</dd>`).join('')}</dl>
       <p class="tx lede-s">${esc(p.summary[l])}</p>` : `<dl class="meta">${p.meta.map(([k, v]) => `<dt>${esc(k[l])}</dt><dd>${esc(v[l])}</dd>`).join('')}</dl>
       ${p.intro[l].map((x) => `<p class="tx">${esc(x)}</p>`).join('\n      ')}`}
       <div class="tags">${p.tags[l].map((s) => `<span class="tag">${esc(s)}</span>`).join('')}</div>
@@ -223,16 +218,16 @@ function projectPage(p, i, l) {
   </div>
   <a class="next wrap" href="${r}${projUrl(next, l)}"><span class="label">${esc(T.next)}</span><span class="h3">${esc(next.title[l])} →</span></a>
 </article>`;
-  return layout({ l, url: projUrl(p, l), altUrl: projUrl(p, T.other), title: `${p.title[l]} — Vitor Marson Silva`, desc: p.summary[l], body, image: cov(p, l) });
+  return layout({ l, url: projUrl(p, l), alt: (x) => projUrl(p, x), title: `${p.title[l]} — Vitor Marson Silva`, desc: p.summary[l], body, image: cov(p, l) });
 }
 
 function notFound() {
   // 404 fica na raiz; usa caminhos absolutos
   const [a, b, c] = ui.en.notFound;
-  const [pa, pb, pc] = ui.pt.notFound;
+  const others = ['pt', 'es', 'de'].map((x) => { const [pa, pb, pc] = ui[x].notFound; return `<p class="tx" lang="${ui[x].lang}">${pa} ${pb} <a href="/${x}/">${pc}</a></p>`; }).join('');
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><title>404 — Vitor Marson Silva</title>
 <link rel="icon" href="/logo/mark.svg"><link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/styles.css?v=${CSSV}"></head>
-<body><main class="wrap block nf"><img class="logo" src="/logo/horizontal.svg" alt="Vitor Marson" width="218"><p class="label">404</p><h1 class="display">${a}</h1><p class="tx">${b} <a href="/">${c}</a></p><p class="tx" lang="pt-BR">${pa} ${pb} <a href="/pt/">${pc}</a></p></main></body></html>`;
+<body><main class="wrap block nf"><img class="logo" src="/logo/horizontal.svg" alt="Vitor Marson" width="218"><p class="label">404</p><h1 class="display">${a}</h1><p class="tx">${b} <a href="/">${c}</a></p>${others}</main></body></html>`;
 }
 
 
@@ -247,7 +242,7 @@ function legalPage(slug, title, de, en) {
     <div lang="en"><p class="label">English</p>${en}</div>
   </div>
 </section>`;
-  return layout({ l: 'en', url: `${slug}/`, altUrl: `${slug}/`, title: `${title} — Vitor Marson Silva`, desc: title, body });
+  return layout({ l: 'en', url: `${slug}/`, title: `${title} — Vitor Marson Silva`, desc: title, body });
 }
 const mail = `<a href="mailto:${site.email}">${site.email}</a>`;
 const addr = `<p class="tx">${ADDR.join('<br>')}</p>`;
@@ -280,14 +275,15 @@ const write = (url, html) => {
 };
 
 let n = 0;
-for (const l of ['en', 'pt']) {
+for (const l of LANGS) {
   write(homeUrl(l), home(l)); n++;
   for (const c of ['arch', 'brand']) { write(catUrl(c, l), catPage(c, l)); n++; }
   projects.forEach((p, i) => { write(projUrl(p, l), projectPage(p, i, l)); n++; });
 }
 write('404.html', notFound());
 write('impressum/', impressum); write('datenschutz/', datenschutz); n += 2;
-const urls = ['en', 'pt'].flatMap((l) => [homeUrl(l), catUrl('arch', l), catUrl('brand', l), ...projects.map((p) => projUrl(p, l))]);
+const urls = LANGS.flatMap((l) => [homeUrl(l), catUrl('arch', l), catUrl('brand', l), ...projects.map((p) => projUrl(p, l))]);
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...urls, 'impressum/', 'datenschutz/'].map((u) => `  <url><loc>${site.domain}/${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${site.domain}/sitemap.xml\n`);
+for (const l of ['es', 'de']) if (missing[l].size) console.warn(`aviso: ${missing[l].size} textos sem tradução (${l}), ficaram em inglês:\n  ` + [...missing[l]].join('\n  '));
 console.log(`ok: ${n} páginas em ${OUT}/`);
